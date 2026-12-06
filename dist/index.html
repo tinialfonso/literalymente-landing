@@ -108,6 +108,26 @@
 .trust-section .privacy-mark figcaption{font-size:.875rem;line-height:1.65}
 @media(max-width:900px){.hero-refresh{gap:25px;padding-top:45px;padding-bottom:45px}.hero-refresh h1{font-size:clamp(3rem,6.5vw,4.5rem)}.hero-refresh .art{min-height:350px}.learning-intro{gap:40px}.trust-section{gap:24px}.trust-section .privacy-mark{display:block}.trust-section .privacy-seal{display:block;margin-bottom:14px}}
 @media(max-width:650px){.hero-refresh{grid-template-columns:1fr;gap:28px}.hero-refresh h1{font-size:clamp(3.2rem,13vw,4.2rem)}.hero-refresh .hero-subtitle{font-size:1.5rem;max-width:27ch}.hero-refresh .art{min-height:340px;margin-top:0}.hero-refresh .hero-aside{max-width:410px;width:100%;margin:auto}.learning-intro{grid-template-columns:1fr;gap:26px;padding-top:44px;padding-bottom:44px}.learning-intro h2 br{display:none}.learning-description p{font-size:1rem}.learning-results{padding-top:48px;padding-bottom:40px}.results-grid{grid-template-columns:1fr;gap:18px}.result-panel{padding:28px 25px}.trust-section{grid-template-columns:1fr;gap:30px;padding-top:0;padding-bottom:45px}.trust-section .metrics{gap:14px}.trust-section .metrics p{font-size:.8125rem}.trust-section .privacy-mark{display:flex}.trust-section .privacy-seal{margin:0;flex-basis:90px}}
+.hero-refresh h1,.strip span:first-child{color:var(--coral)}
+.hero-aside .trust-section{display:grid;grid-template-columns:1fr;gap:14px;padding:0;margin:0}
+.hero-aside .metrics{gap:10px}
+.hero-aside .privacy-mark{display:flex;padding:12px;gap:12px;background:#f2f1ef;max-width:100%}
+.hero-aside .privacy-seal{display:block;flex:0 0 64px;width:64px;height:64px;margin:0;overflow:hidden}
+.lit-widget{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:100;color:var(--blue)}
+.lit-widget button{cursor:pointer}
+.lit-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;border:0;border-radius:40px;padding:7px 16px 7px 7px;background:var(--blue);color:white;box-shadow:0 4px 18px #083f6533;font-weight:700}
+.lit-face{width:36px;height:36px;border-radius:50%;background:white url("assets/mascot-wave-sheet.png") left top/300% 200% no-repeat}
+.lit-box{width:min(366px,calc(100vw - 28px));max-height:min(570px,calc(100dvh - 92px));display:flex;flex-direction:column;margin-bottom:8px;border-radius:18px;overflow:hidden;background:white;box-shadow:0 6px 32px #083f6538;border:1px solid #c6dce5}
+.lit-box[hidden]{display:none}
+.lit-head,.lit-form{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px;background:#eef7fa}
+.lit-head button,.lit-form button{border:0;background:var(--blue);color:white;border-radius:8px;padding:8px 12px}
+.lit-body{overflow:auto;overscroll-behavior:contain;padding:14px;font-size:.92rem;line-height:1.5}
+.lit-body p{margin:0 0 12px}
+.lit-choices{display:grid;gap:5px;margin:8px 0}
+.lit-choices button{background:white;color:var(--blue);border:1px solid #c6dce5;border-radius:8px;text-align:left;padding:8px 10px}
+.lit-body a{color:var(--blue);text-decoration:underline}
+.lit-form input{min-width:0;flex:1;font:inherit;padding:8px;border:1px solid #9db9c7;border-radius:8px}
+footer{padding-bottom:76px}
 </style></head><body>
 <a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button">Conversemos <span>↗</span></a></nav></header>
 <main id="principal">
@@ -120,7 +140,14 @@
     <div class="actions"><a class="button" href="#primera-mirada">Ver cómo funciona</a><a class="button light" href="#piloto">Consultar por el piloto</a></div>
     <div class="note"><b>✳</b> Una mirada inclusiva. Un futuro con más oportunidades.</div>
   </div>
-  <div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true">✳</div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Hacer que el cerebro salude con la mano"></button></div><div class="tag one"><span>✦</span> Todas las mentes cuentan</div><div class="scribble" aria-hidden="true">⤻</div></div></div>
+  <div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true">✳</div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Hacer que el cerebro salude con la mano"></button></div><div class="tag one"><span>✦</span> Todas las mentes cuentan</div><div class="scribble" aria-hidden="true">⤻</div></div><section class="trust-section" aria-label="Experiencia y protección de datos">
+  <div class="trust-metrics"><div class="metrics">
+  <p><strong>1M+</strong>evaluaciones realizadas</p>
+  <p><strong>50.000+</strong>usuarios por año</p>
+  <p><strong>90%+</strong>de retención anual de escuelas</p>
+</div></div>
+  <div class="trust-privacy"><figure class="privacy-mark"><span class="privacy-seal"><img src="assets/proteccion-de-datos.webp" width="790" height="201" alt="Sello de cumplimiento del RGPD de la Unión Europea"></span><figcaption><strong>Protección de datos de los estudiantes</strong>La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.</figcaption></figure></div>
+</section></div>
 </section>
 <section class="section learning-intro" id="primera-mirada" aria-labelledby="learning-title">
   <div class="learning-heading">
@@ -146,14 +173,7 @@
     </article>
   </div>
 </section>
-<section class="section trust-section" aria-label="Experiencia y protección de datos">
-  <div class="trust-metrics"><div class="metrics">
-  <p><strong>1M+</strong>evaluaciones realizadas</p>
-  <p><strong>50.000+</strong>usuarios por año</p>
-  <p><strong>90%+</strong>de retención anual de escuelas</p>
-</div></div>
-  <div class="trust-privacy"><figure class="privacy-mark"><span class="privacy-seal"><img src="assets/proteccion-de-datos.webp" width="790" height="201" alt="Sello de cumplimiento del RGPD de la Unión Europea"></span><figcaption><strong>Protección de datos de los estudiantes</strong>La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.</figcaption></figure></div>
-</section>
+
 <div class="strip"><span><b>✳</b> Del dato a la decisión</span><span><b>✳</b> Educación inclusiva</span><span><b>✳</b> Tecnología con propósito</span></div>
 <section class="section" id="propuesta">
   <div class="eyebrow"><span class="dot"></span> Nuestra propuesta</div>
@@ -266,4 +286,23 @@ function configureFades(){
 }
 configureFades();
 reducedMotion.addEventListener('change',configureFades);
+</script><aside class="lit-widget" aria-label="Preguntas frecuentes"><section class="lit-box" id="lit-box" aria-label="Chat con Lit" hidden><div class="lit-head"><strong>Lit responde tus dudas</strong><button type="button" aria-label="Cerrar chat">×</button></div><div class="lit-body"><p>¡Hola! Soy Lit. Elegí una pregunta o escribime tu consulta.</p><div class="lit-choices"></div><div role="log" aria-live="polite" class="lit-history"></div></div><form class="lit-form"><input aria-label="Tu pregunta" placeholder="Escribí tu pregunta…" maxlength="300" required><button>Enviar</button></form></section><button type="button" class="lit-toggle" aria-expanded="false" aria-controls="lit-box"><span class="lit-face" aria-hidden="true"></span>Lit responde tus dudas</button></aside><script>
+(()=>{
+const faq=[
+["¿Quién puede usar la herramienta?","Está pensada para toda la comunidad educativa. Los estudiantes realizan las pruebas y los docentes las gestionan y usan los resultados para adaptar su enseñanza. Los equipos directivos y las administraciones educativas también pueden usar los datos para orientar sus decisiones.",/quien|usuario|publico|edades|destinatar|puede usar|pueden usar/],
+["¿Cómo puedo contratar la evaluación?","Podés empezar con una prueba gratuita de 30 días. Escribinos y te ayudamos a dar el primer paso.",/contrat|gratuit|gratis|precio|costo|comprar|registr|30 dias|inscri/,"info@literalymente.com",document.querySelector('header nav a[href*="mail.google"]').href],
+["¿Cuánto tiempo se tarda en empezar?","Una vez que solicites la prueba gratuita, te enviaremos los datos de acceso en aproximadamente un día hábil. En cuanto los recibas, podés entrar y explorar la plataforma.",/cuanto tarda|demora|tiempo|empezar|credencial|cuando|dia habil|datos de acceso/],
+["¿Necesito instalar algún programa?","No necesitás instalar nada. La herramienta funciona en el navegador. Desde ahí podés acceder a las pruebas, los resultados y los juegos.",/instal|descarg|programa|navegador/],
+["¿Con qué dispositivos funciona la herramienta?","Recomendamos una computadora de escritorio, una notebook o una tablet. Si tu escuela no cuenta con los equipos necesarios, Literalymente puede ayudarte a conseguirlos.",/dispositiv|comput|equipo|tablet|notebook|portatil|celular|hardware/],
+["¿Qué áreas de aprendizaje abarca?","La herramienta evalúa habilidades de estudiantes de 7 a 16 años, con especial atención a lectura, escritura, matemática, funciones ejecutivas e inglés como lengua extranjera. En la propuesta para escuelas argentinas, las cinco áreas son lectura, escritura, comprensión oral, funciones ejecutivas y matemática.",/area|habilidad|evalua|abarca|materia|ingles|lectura|matematica/],
+["¿En qué están basadas las pruebas?","Las pruebas se basan en un marco teórico y en investigación empírica. Están estandarizadas para estudiantes de 7 a 16 años y cuentan con datos normativos para el primer y el segundo semestre del año escolar.",/basad|investig|evidencia|estandar|valid|normativ|cientif|fundament/,"Conocé la investigación","https://tutorised.com/es/investigacion/"],
+["¿Cómo se protegen los datos de los alumnos?","En Literalymente priorizamos la privacidad. Aplicamos medidas como el cifrado y solo tratamos los datos personales necesarios para el funcionamiento del servicio, de acuerdo con la normativa aplicable. Solo el colegio puede vincular cada código con un alumno.",/proteg|protege|proteccion|privac|confiden|segur|cifrad|datos personales|datos de los alumnos/]
+];
+const $=x=>document.querySelector(x),panel=$('.lit-box'),toggle=$('.lit-toggle'),input=$('.lit-form input'),body=$('.lit-body'),log=$('.lit-history');
+function open(on){panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));(on?$('.lit-head button'):toggle).focus()}
+toggle.onclick=()=>open(panel.hidden);$('.lit-head button').onclick=()=>open(false);panel.onkeydown=e=>{if(e.key==='Escape')open(false)};
+function reply(q,f){let msg=document.createElement('p'),label=document.createElement('strong');label.textContent=q;msg.append(label,document.createElement('br'),f[1]);if(f[3]){let a=document.createElement('a');a.textContent=f[3];a.href=f[4];a.target='_blank';a.rel='noopener noreferrer';msg.append(' ',a)}log.append(msg);body.scrollTop=body.scrollHeight}
+faq.forEach(f=>{let b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=()=>reply(f[0],f);$('.lit-choices').append(b)});
+$('.lit-form').onsubmit=e=>{e.preventDefault();let q=input.value.trim();if(!q)return;let n=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let hit=[7,6,2,1,3,4,0,5].map(i=>faq[i]).find(f=>f[2].test(n));reply(q,hit||['','Esa consulta no está entre mis respuestas frecuentes. Podés elegir una pregunta de la lista o escribirle al equipo.',null,faq[1][3],faq[1][4]]);input.value=''}
+})();
 </script></body></html>
