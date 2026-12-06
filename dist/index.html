@@ -33,8 +33,33 @@
 .founders h4{color:var(--blue);margin:.6rem 0 .25rem;font-size:1rem}
 .founders p{margin:0;font-size:.875rem;line-height:1.45}
 @media(max-width:430px){.founders{grid-template-columns:1fr}.founders>div{display:grid;grid-template-columns:68px 1fr;column-gap:1rem}.founders img{grid-row:span 2}.founders h4{align-self:end}}
+
+.cards{max-width:1180px;margin-inline:auto}
+.card .icon,.card .button{align-self:center}
+.card h3,.card>p{text-align:center}
+.card ul{margin:0 0 1rem;padding-inline-start:1.15rem;color:#546971;font-size:.9rem;line-height:1.55}
+.card li+li{margin-top:.65rem}
+.card strong,#padrinazgo strong{color:var(--coral)}
+#padrinazgo h2{max-width:none;font-size:clamp(1.7rem,3.4vw,2.65rem)}
+@media(min-width:901px) and (max-height:950px){
+  header{height:64px}
+  .hero{padding-top:18px;padding-bottom:20px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+  .hero h1{font-size:clamp(2rem,6.6cqi,3.35rem);margin-top:12px}
+  .hero-subtitle{font-size:clamp(1.45rem,2.15vw,2rem);margin-bottom:.8rem}
+  .hero .intro{font-size:.91rem;line-height:1.45;max-width:76ch;margin:.6rem 0}
+  .hero .actions{margin-top:14px}
+  .hero .button{padding:11px 17px;font-size:.84rem}
+  .hero .note{margin-top:12px}
+  .hero .art{min-height:clamp(245px,32vh,320px)}
+  .mascot-sprite{width:min(71%,260px)}
+  .metrics strong{font-size:1.55rem}
+  .metrics p{font-size:.8rem}
+  .section h2{font-size:clamp(1.8rem,2.8vw,2.45rem)}
+  .card h3{font-size:1.22rem}
+  .card ul,.card p{font-size:.875rem}
+}
 </style></head><body>
-<a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="mailto:info@literalymente.com?cc=miranda.cortizo@gmail.com,delfitarlo@hotmail.com,mariafissore10@gmail.com&amp;subject=Consulta%20sobre%20Literalymente" class="button">Conversemos <span>↗</span></a></nav></header>
+<a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button">Conversemos <span>↗</span></a></nav></header>
 <main id="principal"><section class="hero"><div><div class="eyebrow"><span class="dot"></span> Aprender abre posibilidades</div>
 <h1>Del dato a la decisión</h1>
 <p class="hero-subtitle"><strong>Visibilizamos el aprendizaje para que ningún alumno se quede atrás.</strong></p>
@@ -52,9 +77,24 @@
   <div class="eyebrow"><span class="dot"></span> Nuestra propuesta</div>
   <div class="section-title"><h2>Cómo funciona la evaluación</h2><p>Ayudamos a identificar tempranamente dificultades de aprendizaje y a planificar el trabajo en el aula.</p></div>
   <div class="cards">
-    <article class="card"><div class="icon" aria-hidden="true">⌕</div><h3>¿Qué evaluamos?</h3><p>En <strong>lectura</strong>, distinguimos dos habilidades: leer palabras con precisión y fluidez (decodificación) y entender el sentido de un texto (comprensión lectora). En <strong>escritura</strong>, observamos cómo escribe cada alumno palabras sueltas (dictado de palabras) y oraciones completas (dictado de oraciones). En <strong>comprensión oral</strong>, evaluamos qué entiende al escuchar. En <strong>matemática</strong>, vemos cómo compara cantidades (sentido numérico) y resuelve operaciones básicas (cálculo). En <strong>funciones ejecutivas</strong>, exploramos cómo retiene y usa información (memoria de trabajo), piensa antes de responder (control inhibitorio) y adapta su respuesta cuando cambia una regla (flexibilidad cognitiva).</p></article>
-    <article class="card"><div class="icon" aria-hidden="true">▤</div><h3>¿Qué recibe la escuela?</h3><p><strong>Los resultados están disponibles al instante.</strong> Apenas un alumno termina la evaluación, el equipo docente puede ver sus fortalezas en cada habilidad y detectar <strong>señales de posibles dificultades de aprendizaje</strong>. La vista del curso muestra qué dificultades se repiten y ayuda a decidir qué reforzar con toda la clase. Los informes también incluyen referencias internacionales para interpretar los resultados.</p><a class="button" href="assets/informe-de-clase-ejemplo.pdf" download>Descargar ejemplo de informe</a></article>
-    <article class="card"><div class="icon" aria-hidden="true">✎</div><h3>¿Cómo se usa en el aula?</h3><p>Cada área requiere aproximadamente <strong>60 minutos</strong>. Los alumnos realizan las actividades en <strong>laptops o tablets con auriculares</strong>. Si la escuela no cuenta con equipos o auriculares suficientes, <strong>Literalymente se encarga de gestionar lo que falta</strong>. Recomendamos evaluar al inicio, a mitad y al cierre del ciclo lectivo para seguir los avances y ajustar el apoyo que recibe cada alumno.</p></article>
+    <article class="card"><div class="icon" aria-hidden="true">⌕</div><h3>¿Qué evaluamos?</h3><ul>
+      <li>En <strong>lectura</strong>, distinguimos dos habilidades: leer palabras con precisión y fluidez (decodificación) y entender el sentido de un texto (comprensión lectora).</li>
+      <li>En <strong>escritura</strong>, observamos cómo escribe cada alumno palabras sueltas (dictado de palabras) y oraciones completas (dictado de oraciones).</li>
+      <li>En <strong>comprensión oral</strong>, evaluamos qué entiende al escuchar.</li>
+      <li>En <strong>matemática</strong>, vemos cómo compara cantidades (sentido numérico) y resuelve operaciones básicas (cálculo).</li>
+      <li>En <strong>funciones ejecutivas</strong>, exploramos cómo retiene y usa información (memoria de trabajo), piensa antes de responder (control inhibitorio) y adapta su respuesta cuando cambia una regla (flexibilidad cognitiva).</li>
+    </ul></article>
+    <article class="card"><div class="icon" aria-hidden="true">▤</div><h3>¿Qué recibe la escuela?</h3><p><strong>Los resultados están disponibles al instante.</strong></p><ul>
+      <li>Apenas un alumno termina la evaluación, el equipo docente puede ver sus fortalezas en cada habilidad y detectar <strong>señales de posibles dificultades de aprendizaje</strong>.</li>
+      <li>La vista del curso muestra qué dificultades se repiten y ayuda a decidir qué reforzar con toda la clase.</li>
+      <li>Los informes también incluyen referencias internacionales para interpretar los resultados.</li>
+    </ul><a class="button" href="assets/informe-de-clase-ejemplo.pdf" download>Descargar ejemplo de informe</a></article>
+    <article class="card"><div class="icon" aria-hidden="true">✎</div><h3>¿Cómo se usa en el aula?</h3><ul>
+      <li>Cada área requiere aproximadamente <strong>60 minutos</strong>.</li>
+      <li>Los alumnos realizan las actividades en <strong>laptops o tablets con auriculares</strong> vía internet (no es necesario descargarse un programa). Si la escuela no cuenta con equipos o auriculares suficientes, <strong>Literalymente se encarga de gestionar lo que falta</strong>.</li>
+      <li>Arquitectura liviana e independiente del hardware, diseñada para una implementación rápida.</li>
+      <li>Recomendamos evaluar al inicio, a mitad y al cierre del ciclo lectivo para seguir los avances y ajustar el apoyo que recibe cada alumno.</li>
+    </ul></article>
   </div>
 </section>
 <section class="section mission" id="nosotras"><div class="flight">
@@ -70,20 +110,20 @@
 <section class="section" id="piloto">
   <div class="eyebrow"><span class="dot"></span> Piloto · Marzo de 2027</div>
   <h2>Probá la evaluación en tu escuela</h2>
-  <p>En marzo de 2027 vamos a realizar una prueba piloto gratuita en escuelas de Buenos Aires, con estudiantes de primaria y primeros años de secundaria. La actividad dura aproximadamente 60 minutos.</p>
+  <p>En marzo de 2027 vamos a realizar una prueba piloto gratuita en escuelas de Buenos Aires, con estudiantes de primaria y primeros años de secundaria. La actividad dura aproximadamente 60 minutos por área.</p>
   <p>Además de conocer los resultados de su curso, los docentes podrán contarnos qué consignas funcionan bien en el aula y qué conviene ajustar.</p>
-  <div class="actions"><a class="button" href="mailto:info@literalymente.com?cc=miranda.cortizo@gmail.com,delfitarlo@hotmail.com,mariafissore10@gmail.com&amp;subject=Participar%20en%20el%20piloto">Me interesa participar con mi escuela</a><a class="button light" href="assets/informe-de-clase-ejemplo.pdf" download>Descargar ejemplo de informe</a></div>
+  <div class="actions"><a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Participar%20en%20el%20piloto" target="_blank" rel="noopener noreferrer">Me interesa participar con mi escuela</a><a class="button light" href="assets/informe-de-clase-ejemplo.pdf" download>Descargar ejemplo de informe</a></div>
 </section>
 <section class="sponsor" id="padrinazgo"><div class="section">
   <div class="eyebrow"><span class="dot"></span> Padrinazgo</div>
-  <h2>Ayudá a que otra escuela pueda participar</h2>
-  <p>Queremos que más escuelas puedan acceder a la evaluación, también cuando su presupuesto es una barrera. Desde Literalymente estamos desarrollando un modelo de padrinazgo para que empresas, fundaciones y otras instituciones puedan financiar la participación de una escuela.</p>
-  <a class="button" href="mailto:info@literalymente.com?subject=Apadrinar%20una%20escuela">Quiero apadrinar una escuela</a>
+  <h2>Ayudá a que otras escuelas puedan participar</h2>
+  <p>Queremos que la mayor cantidad de escuelas posible acceda a la evaluación y que el presupuesto <strong>no sea una barrera</strong>. Desde Literalymente estamos desarrollando un <strong>modelo de padrinazgo</strong> para que empresas, fundaciones y otras instituciones puedan financiar la participación de una escuela.</p>
+  <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Apadrinar%20una%20escuela" target="_blank" rel="noopener noreferrer">Quiero apadrinar una escuela</a>
 </div></section>
 <section class="section contact" id="contacto">
   <h2>Hablemos</h2>
-  <div class="actions"><a class="button coral" href="mailto:info@literalymente.com?cc=miranda.cortizo@gmail.com,delfitarlo@hotmail.com,mariafissore10@gmail.com&amp;subject=Participar%20en%20el%20piloto">Quiero participar con mi escuela</a><a class="button light" href="mailto:info@literalymente.com?subject=Apadrinar%20una%20escuela">Quiero apadrinar una escuela</a><a class="button light" href="https://wa.me/5491156685644">Escribinos por WhatsApp</a></div>
-  <p><a href="mailto:info@literalymente.com">info@literalymente.com</a></p>
+  <div class="actions"><a class="button coral" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Participar%20en%20el%20piloto" target="_blank" rel="noopener noreferrer">Quiero participar con mi escuela</a><a class="button light" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Apadrinar%20una%20escuela" target="_blank" rel="noopener noreferrer">Quiero apadrinar una escuela</a><a class="button light" href="https://wa.me/5491156685644">Contactanos por Whatsapp</a></div>
+  <p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer">info@literalymente.com</a></p>
 </section></main><footer><a class="wordmark" href="#">Literal<i>y</i><em>mente</em></a><small>© <span id="year">2026</span> Literalymente</small></footer><script>const m=document.querySelector('.menu'),n=document.querySelector('nav');m.addEventListener('click',()=>{const v=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',v);n.classList.toggle('open',v)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.setAttribute('aria-expanded','false');n.classList.remove('open')}));document.getElementById('year').textContent=new Date().getFullYear();
 const mascot = document.querySelector('.mascot-sprite');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
