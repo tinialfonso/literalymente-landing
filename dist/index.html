@@ -56,6 +56,21 @@
   .card h3{font-size:1.22rem}
   .card ul,.card p{font-size:.875rem}
 }
+/* Supplied artwork is clipped to the seal and logos; captions remain readable HTML. */
+.card strong.equipamiento{color:var(--wordmark-sky)}
+.privacy-mark{display:flex;align-items:center;gap:12px;max-width:380px;margin:20px auto 0;padding:12px 14px;background:#f2f1ef;border-radius:12px}
+.privacy-seal{width:64px;height:64px;flex:none;overflow:hidden}
+.privacy-seal img{width:395px;max-width:none;height:auto;display:block;transform:translate(-15px,-13px)}
+.privacy-mark figcaption{font-size:.86rem;line-height:1.45;color:var(--blue)}
+.privacy-mark strong{display:block}
+#reconocimientos{padding-block:30px 60px}
+#reconocimientos h2{margin-top:0}
+.rec-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);align-items:start}
+.rec-panel h3{color:var(--blue);margin-top:0}
+.rec-panel p{line-height:1.6}
+.rec-panel a{text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+.rec-panel img{width:100%;height:auto;display:block}
+@media(max-width:700px){.rec-panel{grid-template-columns:1fr}}
 </style></head><body>
 <a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button">Conversemos <span>↗</span></a></nav></header>
 <main id="principal"><section class="hero"><div><div class="eyebrow"><span class="dot"></span> Aprender abre posibilidades</div>
@@ -69,7 +84,7 @@
   <p><strong>1M+</strong>evaluaciones realizadas</p>
   <p><strong>50.000+</strong>usuarios por año</p>
   <p><strong>90%+</strong>de retención anual de escuelas</p>
-</div></div></section>
+</div><figure class="privacy-mark"><span class="privacy-seal"><img src="assets/proteccion-de-datos.webp" width="790" height="201" alt="Sello de cumplimiento del RGPD de la Unión Europea"></span><figcaption><strong>Protección de datos de los estudiantes</strong>La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.</figcaption></figure></div></section>
 <div class="strip"><span><b>✳</b> Del dato a la decisión</span><span><b>✳</b> Educación inclusiva</span><span><b>✳</b> Tecnología con propósito</span></div>
 <section class="section" id="propuesta">
   <div class="eyebrow"><span class="dot"></span> Nuestra propuesta</div>
@@ -83,14 +98,15 @@
       <li>En <strong>funciones ejecutivas</strong>, exploramos cómo retiene y usa información (memoria de trabajo), piensa antes de responder (control inhibitorio) y adapta su respuesta cuando cambia una regla (flexibilidad cognitiva).</li>
     </ul></article>
     <article class="card"><div class="icon" aria-hidden="true">▤</div><h3>¿Qué recibe la escuela?</h3><p><strong>Los resultados están disponibles al instante.</strong></p><ul>
-      <li>Apenas un alumno termina la evaluación, el equipo docente puede ver sus fortalezas en cada habilidad y detectar <strong>señales de posibles dificultades de aprendizaje</strong>.</li>
+      <li>Apenas un alumno termina la evaluación, el equipo docente puede ver sus fortalezas en cada habilidad y detectar señales de posibles dificultades de aprendizaje.</li>
       <li>La vista del curso muestra qué dificultades se repiten y ayuda a decidir qué reforzar con toda la clase.</li>
       <li>Los informes también incluyen referencias internacionales para interpretar los resultados.</li>
     </ul><a class="button" href="assets/informe-de-clase-ejemplo.pdf" download>Descargar ejemplo de informe</a></article>
     <article class="card"><div class="icon" aria-hidden="true">✎</div><h3>¿Cómo se usa en el aula?</h3><ul>
       <li>Cada área requiere aproximadamente <strong>60 minutos</strong>.</li>
-      <li>Los alumnos realizan las actividades en <strong>laptops o tablets con auriculares</strong> vía internet (no es necesario descargarse un programa). Si la escuela no cuenta con equipos o auriculares suficientes, <strong>Literalymente se encarga de gestionar lo que falta</strong>.</li>
+      <li>Los alumnos realizan las actividades en <strong>laptops o tablets con auriculares</strong> vía internet (no es necesario descargarse un programa). Si la escuela no cuenta con equipos o auriculares suficientes, <strong class="equipamiento">Literalymente se encarga de gestionar lo que falta</strong>.</li>
       <li>Arquitectura liviana e independiente del hardware, diseñada para una implementación rápida.</li>
+      <li>Los datos son 100% confidenciales. Solamente el colegio tiene acceso al mapeo entre código y alumno.</li>
       <li>Recomendamos evaluar al inicio, a mitad y al cierre del ciclo lectivo para seguir los avances y ajustar el apoyo que recibe cada alumno.</li>
     </ul></article>
   </div>
@@ -105,6 +121,12 @@
   <div><img src="assets/maria.webp" alt="María Fissore"><h4>María Fissore</h4><p>Abogada en la Corte Permanente de Arbitraje de La Haya.</p></div>
   <div><img src="assets/miranda.webp" alt="Miranda Cortizo"><h4>Miranda Cortizo</h4><p>Politóloga y maestranda en Economía Aplicada. Lidera la coordinación y estrategia.</p></div>
 </div></div></section>
+<section class="section" id="reconocimientos" aria-labelledby="titulo-reconocimientos">
+  <h2 id="titulo-reconocimientos">Reconocimientos</h2>
+  <div class="rec-panel"><div><h3>Participación de Literalymente en el <a href="assets/foro-naciones-unidas.mp4" target="_blank" rel="noopener">foro de Naciones Unidas</a></h3>
+  <p lang="en">Sixth session of the Forum on Human Rights: Democracy and the Rule of Law: Education for civic participation – fostering knowledge and critical thinking.</p></div>
+  <div><h3>Reconocimientos de la herramienta</h3><img loading="lazy" src="assets/reconocimientos.webp" width="922" height="213" alt="GESAwards, ganador nórdico 2026. Miembro de Education Finland. USC Rossier School of Education. Finalista de los GESS Education Awards 2026."></div></div>
+</section>
 <section class="section" id="piloto">
   <div class="eyebrow"><span class="dot"></span> Piloto · Marzo de 2027</div>
   <h2>Probá la evaluación en tu escuela</h2>
