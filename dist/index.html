@@ -71,20 +71,89 @@
 .rec-panel a{text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
 .rec-panel img{width:100%;height:auto;display:block}
 @media(max-width:700px){.rec-panel{grid-template-columns:1fr}}
+
+/* Opening narrative: promise, evaluation, outcomes, then evidence. */
+.hero-refresh{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;padding-top:64px;padding-bottom:64px}
+.hero-refresh .hero-copy{container-type:normal}
+.hero-refresh h1{white-space:normal;font-size:clamp(3.4rem,6.2vw,5.2rem);line-height:1.02;letter-spacing:-.055em;margin:22px 0 24px;color:var(--blue)}
+.hero-refresh .hero-subtitle{max-width:23ch;font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.3;margin-bottom:24px}
+.hero-refresh .hero-subtitle strong{font-weight:500}
+.hero-refresh .intro{font-size:1rem;line-height:1.75;margin:0;color:var(--muted)}
+.hero-refresh .eyebrow{font-size:.8125rem;letter-spacing:1.6px}
+.hero-refresh .note{font-size:.8125rem;line-height:1.6;max-width:40ch}
+.hero-refresh .button{font-size:.875rem}
+.hero-refresh .art{min-height:430px}
+.hero-refresh .mascot{height:auto}
+.learning-intro{display:grid;grid-template-columns:1fr 1.25fr;gap:90px;align-items:center;padding-top:65px;padding-bottom:65px;border-top:1px solid #083f6522;border-bottom:1px solid #083f6522}
+.learning-intro .eyebrow,.results-heading .eyebrow{font-size:.8125rem;letter-spacing:1.5px}
+.learning-intro h2,.results-heading h2{font-size:clamp(2rem,3.3vw,2.9rem);line-height:1.18;margin-top:18px}
+.learning-description p{font-size:1.125rem;line-height:1.85;margin:0;max-width:51ch;color:var(--muted)}
+.learning-description .areas{color:var(--blue);font-weight:600}
+.learning-description strong{color:var(--blue);box-shadow:inset 0 -.35em #8bd3ef66}
+.learning-results{padding-top:76px;padding-bottom:70px}
+.results-heading{margin-bottom:35px}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.result-panel{padding:32px 34px 36px;background:#eaf3f5;border-radius:14px;border:1px solid #083f6514}
+.result-panel:nth-child(2){background:#fff0eb}
+.result-symbol{font-size:25px;color:var(--blue);margin-bottom:22px}
+.result-panel h3{font-size:1.35rem;line-height:1.35;font-weight:600;letter-spacing:-.5px;margin:0 0 16px;max-width:28ch}
+.result-panel p{font-size:1rem;line-height:1.85;color:var(--muted);margin:0;max-width:53ch}
+.result-panel strong{font-weight:600;color:var(--blue)}
+.trust-section{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;padding-top:0;padding-bottom:65px}
+.trust-section .metrics{border:0;padding:0;gap:22px}
+.trust-section .metrics strong{font-size:clamp(1.6rem,2.4vw,2.15rem)}
+.trust-section .metrics p{font-size:.875rem;line-height:1.55}
+.trust-section .privacy-mark{margin:0;padding:24px;border:1px solid #083f6522;border-radius:12px;display:flex;gap:18px;align-items:center}
+.trust-section .privacy-seal{flex:0 0 104px;max-width:104px}
+.trust-section .privacy-mark figcaption{font-size:.875rem;line-height:1.65}
+@media(max-width:900px){.hero-refresh{gap:25px;padding-top:45px;padding-bottom:45px}.hero-refresh h1{font-size:clamp(3rem,6.5vw,4.5rem)}.hero-refresh .art{min-height:350px}.learning-intro{gap:40px}.trust-section{gap:24px}.trust-section .privacy-mark{display:block}.trust-section .privacy-seal{display:block;margin-bottom:14px}}
+@media(max-width:650px){.hero-refresh{grid-template-columns:1fr;gap:28px}.hero-refresh h1{font-size:clamp(3.2rem,13vw,4.2rem)}.hero-refresh .hero-subtitle{font-size:1.5rem;max-width:27ch}.hero-refresh .art{min-height:340px;margin-top:0}.hero-refresh .hero-aside{max-width:410px;width:100%;margin:auto}.learning-intro{grid-template-columns:1fr;gap:26px;padding-top:44px;padding-bottom:44px}.learning-intro h2 br{display:none}.learning-description p{font-size:1rem}.learning-results{padding-top:48px;padding-bottom:40px}.results-grid{grid-template-columns:1fr;gap:18px}.result-panel{padding:28px 25px}.trust-section{grid-template-columns:1fr;gap:30px;padding-top:0;padding-bottom:45px}.trust-section .metrics{gap:14px}.trust-section .metrics p{font-size:.8125rem}.trust-section .privacy-mark{display:flex}.trust-section .privacy-seal{margin:0;flex-basis:90px}}
 </style></head><body>
 <a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button">Conversemos <span>↗</span></a></nav></header>
-<main id="principal"><section class="hero"><div><div class="eyebrow"><span class="dot"></span> Aprender abre posibilidades</div>
-<h1>Del dato a la decisión</h1>
-<p class="hero-subtitle"><strong>Visibilizamos el aprendizaje para que ningún alumno se quede atrás.</strong></p>
-<p class="intro">¿Qué conviene reforzar con toda la clase? ¿Quién necesita un apoyo más específico? <strong class="first-step">Evaluar es el primer paso.</strong> Con Literalymente, tu escuela puede evaluar a cursos completos en cinco áreas pedagógicas clave (<span class="areas">lectura, escritura, comprensión oral, funciones ejecutivas y matemática</span>) y obtener <strong>resultados al instante</strong>.</p>
-<p class="intro">Los informes muestran las <strong>tendencias de cada curso</strong>, detallan las <strong>fortalezas y dificultades de cada estudiante por habilidad</strong> y ofrecen <strong>referencias internacionales</strong> para interpretar los resultados.</p>
-<p class="intro">El equipo docente puede decidir <strong>qué reforzar con toda la clase</strong>, identificar <strong>señales de dificultades de aprendizaje individuales</strong> y ver <strong>qué apoyo ofrecer a cada alumno</strong>.</p>
-<div class="actions"><a class="button" href="#propuesta">Ver cómo funciona</a><a class="button light" href="#piloto">Consultar por el piloto</a></div><div class="note"><b>✳</b> Una mirada inclusiva. Un futuro con más oportunidades.</div></div><div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true">✳</div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Hacer que el cerebro salude con la mano"></button></div><div class="tag one"><span>✦</span> Todas las mentes cuentan</div><div class="scribble" aria-hidden="true">⤻</div></div>
-<div class="metrics">
+<main id="principal">
+<section class="hero hero-refresh" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="dot"></span> Aprender abre posibilidades</div>
+    <h1 id="hero-title">Del dato<br> a la decisión</h1>
+    <p class="hero-subtitle"><strong>Visibilizamos el aprendizaje para que ningún alumno se quede atrás.</strong></p>
+    <p class="intro hero-questions">¿Qué conviene reforzar con toda la clase?<br>¿Quién necesita un apoyo más específico?</p>
+    <div class="actions"><a class="button" href="#primera-mirada">Ver cómo funciona</a><a class="button light" href="#piloto">Consultar por el piloto</a></div>
+    <div class="note"><b>✳</b> Una mirada inclusiva. Un futuro con más oportunidades.</div>
+  </div>
+  <div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true">✳</div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Hacer que el cerebro salude con la mano"></button></div><div class="tag one"><span>✦</span> Todas las mentes cuentan</div><div class="scribble" aria-hidden="true">⤻</div></div></div>
+</section>
+<section class="section learning-intro" id="primera-mirada" aria-labelledby="learning-title">
+  <div class="learning-heading">
+    <div class="eyebrow">Una primera mirada</div>
+    <h2 id="learning-title">Evaluar es<br> el primer paso.</h2>
+  </div>
+  <div class="learning-description">
+    <p>Con Literalymente, tu escuela puede evaluar a cursos completos en cinco áreas pedagógicas clave (<span class="areas">lectura, escritura, comprensión oral, funciones ejecutivas y matemática</span>) y obtener <strong>resultados al instante</strong>.</p>
+  </div>
+</section>
+<section class="section learning-results" aria-labelledby="results-title">
+  <div class="results-heading"><div class="eyebrow">Del resultado a la acción</div><h2 id="results-title">Información clara.<br> Decisiones con propósito.</h2></div>
+  <div class="results-grid">
+    <article class="result-panel">
+      <div class="result-symbol" aria-hidden="true">▤</div>
+      <h3>Lo que muestran los informes</h3>
+      <p>Los informes muestran las <strong>tendencias de cada curso</strong>, detallan las <strong>fortalezas y dificultades de cada estudiante por habilidad</strong> y ofrecen <strong>referencias internacionales</strong> para interpretar los resultados.</p>
+    </article>
+    <article class="result-panel">
+      <div class="result-symbol" aria-hidden="true">✳</div>
+      <h3>Lo que puede decidir el equipo docente</h3>
+      <p>El equipo docente puede decidir <strong>qué reforzar con toda la clase</strong>, identificar <strong>señales de dificultades de aprendizaje individuales</strong> y ver <strong>qué apoyo ofrecer a cada alumno</strong>.</p>
+    </article>
+  </div>
+</section>
+<section class="section trust-section" aria-label="Experiencia y protección de datos">
+  <div class="trust-metrics"><div class="metrics">
   <p><strong>1M+</strong>evaluaciones realizadas</p>
   <p><strong>50.000+</strong>usuarios por año</p>
   <p><strong>90%+</strong>de retención anual de escuelas</p>
-</div><figure class="privacy-mark"><span class="privacy-seal"><img src="assets/proteccion-de-datos.webp" width="790" height="201" alt="Sello de cumplimiento del RGPD de la Unión Europea"></span><figcaption><strong>Protección de datos de los estudiantes</strong>La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.</figcaption></figure></div></section>
+</div></div>
+  <div class="trust-privacy"><figure class="privacy-mark"><span class="privacy-seal"><img src="assets/proteccion-de-datos.webp" width="790" height="201" alt="Sello de cumplimiento del RGPD de la Unión Europea"></span><figcaption><strong>Protección de datos de los estudiantes</strong>La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.</figcaption></figure></div>
+</section>
 <div class="strip"><span><b>✳</b> Del dato a la decisión</span><span><b>✳</b> Educación inclusiva</span><span><b>✳</b> Tecnología con propósito</span></div>
 <section class="section" id="propuesta">
   <div class="eyebrow"><span class="dot"></span> Nuestra propuesta</div>
@@ -169,6 +238,7 @@ reducedMotion.addEventListener('change', () => {
 const fadeTargets=[...document.querySelectorAll([
   'header > .wordmark','header > nav',
   '.hero > div:first-child > *','.hero-aside','.strip > span',
+  '.learning-heading > *','.learning-description','.results-heading > *','.result-panel','.trust-metrics','.trust-privacy',
   'main .section > .eyebrow','main .section > h2','main .section > p',
   'main .section > .actions','main .section > a.button',
   '.section-title > *','.cards > .card',
