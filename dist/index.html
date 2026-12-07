@@ -353,7 +353,7 @@ footer{padding-bottom:76px}
   <div class="recognition-heading"><h2 id="titulo-reconocimientos">Reconocimientos</h2><div class="section-character" data-gesture="clap" aria-hidden="true"><div class="character-actor"></div></div></div>
   <div class="rec-panel"><div><h3>Participación de Literalymente en el <a href="assets/foro-naciones-unidas.mp4" target="_blank" rel="noopener">foro de Naciones Unidas</a></h3>
   <p lang="en"><a href="https://webtv.un.org/en/asset/k1o/k1oc4m7188" target="_blank" rel="noopener noreferrer">Sixth session of the Forum on Human Rights</a>: Democracy and the Rule of Law: Education for civic participation – fostering knowledge and critical thinking.</p></div>
-  <div><h3>Reconocimientos de la herramienta</h3><div class="recognition-logos"><img loading="lazy" src="assets/reconocimientos.webp" width="922" height="213" alt="GESAwards, ganador nórdico 2026. Miembro de Education Finland. USC Rossier School of Education. Finalista de los GESS Education Awards 2026."></div></div></div>
+  <div><h3>Reconocimientos de la herramienta</h3><div class="recognition-logos"><span class="recognition-logo"><svg viewBox="0 80 260 133" role="img" aria-label="GESAwards, ganador nórdico 2026."><defs><clipPath id="recognition-crop-0"><rect x="0" y="80" width="260" height="133"/></clipPath></defs><image clip-path="url(#recognition-crop-0)" href="assets/reconocimientos.webp" width="922" height="213"/></svg></span><span class="recognition-logo"><svg viewBox="260 80 160 133" role="img" aria-label="Miembro de Education Finland."><defs><clipPath id="recognition-crop-1"><rect x="260" y="80" width="160" height="133"/></clipPath></defs><image clip-path="url(#recognition-crop-1)" href="assets/reconocimientos.webp" width="922" height="213"/></svg></span><span class="recognition-logo"><svg viewBox="420 80 250 133" role="img" aria-label="USC Rossier School of Education."><defs><clipPath id="recognition-crop-2"><rect x="420" y="80" width="250" height="133"/></clipPath></defs><image clip-path="url(#recognition-crop-2)" href="assets/reconocimientos.webp" width="922" height="213"/></svg></span><span class="recognition-logo"><svg viewBox="670 80 252 133" role="img" aria-label="Finalista de los GESS Education Awards 2026."><defs><clipPath id="recognition-crop-3"><rect x="670" y="80" width="252" height="133"/></clipPath></defs><image clip-path="url(#recognition-crop-3)" href="assets/reconocimientos.webp" width="922" height="213"/></svg></span></div></div></div>
 </section></div>
 <div class="chapter chapter-coral"><section class="section" id="piloto">
   <div class="chapter-heading"><div class="eyebrow"><span class="dot"></span> Piloto · Marzo de 2027</div>
@@ -429,10 +429,12 @@ document.querySelectorAll('.evaluation-tabs,.area-tabs').forEach(list=>{
  activateTab(list,tabs[0]);
 });
 evaluationShell.classList.add('is-interactive');
-const areaMobile=window.matchMedia('(max-width:650px)');
+const areaMobile=window.matchMedia('(max-width:700px)');
 function updateAreaOrientation(){document.querySelector('.area-tabs').setAttribute('aria-orientation',areaMobile.matches?'horizontal':'vertical');}
 updateAreaOrientation();
 areaMobile.addEventListener('change',updateAreaOrientation);
+function updateEvaluationOrientation(){document.querySelector('.evaluation-tabs').setAttribute('aria-orientation',areaMobile.matches?'vertical':'horizontal');}
+updateEvaluationOrientation();areaMobile.addEventListener('change',updateEvaluationOrientation);
 
 // Animate meaningful content groups, avoiding nested opacity and hidden navigation.
 const fadeTargets=[...document.querySelectorAll([

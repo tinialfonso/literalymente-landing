@@ -231,8 +231,9 @@ footer{padding-bottom:max(96px,calc(76px + env(safe-area-inset-bottom)))}
 #reconocimientos .rec-panel>div:last-child{border-top:1px solid var(--ds-border);padding-top:26px}
 #reconocimientos .rec-panel h3{max-width:none}
 #reconocimientos .rec-panel h3 a{display:inline-block;white-space:nowrap}
-#reconocimientos .recognition-logos{position:relative;width:100%;aspect-ratio:922/133;overflow:hidden}
-#reconocimientos .recognition-logos img{position:absolute;top:0;left:0;width:100%;height:auto;max-height:none;margin:0;transform:translateY(-37.5587%)}
+#reconocimientos .recognition-logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:100%}
+#reconocimientos .recognition-logo{display:block;position:relative;aspect-ratio:230.5/133;overflow:hidden}
+#reconocimientos .recognition-logo svg{display:block;width:100%;height:100%}
 /* Keep the section introduction attached to its title. */
 .evaluation-section .section-title{display:block;max-width:760px;margin-bottom:32px}
 .evaluation-section .section-title h2{max-width:none}
@@ -249,3 +250,38 @@ footer{padding-bottom:max(96px,calc(76px + env(safe-area-inset-bottom)))}
 .hero-refresh .mascot-sprite{background-image:url('characters/reading-pages.png');background-size:300% 200%;background-position:0% 0%}
 @media(max-width:1000px){#reconocimientos .rec-panel{grid-template-columns:1fr;border-left:0;padding-left:0;gap:26px}.trust-section .trust-privacy{padding-left:24px}}
 @media(max-width:700px){.trust-section .trust-privacy{border-left:0;border-top:1px solid #ffffff36;padding:26px 0 0}.trust-section .privacy-mark{padding:0;gap:18px;background:none}.evaluation-section .section-title p{margin-top:16px}.evaluation-section .section-title{margin-bottom:28px}}
+
+/* Mobile layouts prioritize readable labels and direct access to every area. */
+@media(max-width:900px){
+ header{height:80px;position:relative}
+ header .menu{display:flex}
+ header nav{display:none;position:absolute;inset:80px 0 auto;padding:16px 24px;background:var(--ds-surface);border-bottom:1px solid var(--ds-border);box-shadow:0 15px 25px #083f6512;z-index:20}
+ header nav.open{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+ header nav>a{display:flex;align-items:center;min-height:44px;padding:10px 4px;font-size:1rem}
+ header nav>.button{margin-top:8px;padding:14px}
+}
+@media(max-width:700px){
+ .evaluation-tabs{grid-template-columns:1fr;padding:8px;gap:4px}
+ .evaluation-tabs button{flex-direction:row;justify-content:flex-start;text-align:left;min-height:52px;padding:12px 16px;gap:12px;font-size:.9375rem}
+ .evaluation-tabs .eval-icon{width:22px;height:22px;flex:0 0 22px}
+ .evaluation-tabs button>span{min-width:0}
+ .area-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
+ .area-tabs button{min-width:0;min-height:88px;padding:12px 8px;gap:8px;font-size:.875rem;flex-direction:column;justify-content:center;text-align:center;overflow-wrap:normal}
+ .area-tabs .area-indicator{display:none}
+ .area-tabs button:last-child{flex-direction:row;min-height:52px}
+ .area-tabs button:last-child{grid-column:1/-1}
+ .area-tabs .eval-icon{flex:0 0 20px}
+ .area-content{min-height:0}
+ #reconocimientos .recognition-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+ #reconocimientos .recognition-heading h2{min-width:0;font-size:clamp(1.4rem,6.4vw,1.75rem)}
+ #reconocimientos .recognition-heading .section-character{width:clamp(64px,20vw,96px);flex-shrink:0}
+ .chapter-copy .actions>.button{width:100%;max-width:none;min-height:48px;white-space:normal;text-align:center}
+}
+@media(max-width:360px){
+ .hero-refresh h1{font-size:clamp(2.65rem,14vw,3.1rem);letter-spacing:-.055em}
+ .trust-section .metrics{gap:10px}
+ .trust-section .metrics strong{font-size:1.3rem}
+ .trust-section .metrics p{font-size:.8125rem;overflow-wrap:anywhere}
+ .trust-section .privacy-mark{display:block}
+ .trust-section .privacy-seal{display:block;margin:0 0 16px}
+}
