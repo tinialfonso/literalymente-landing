@@ -498,10 +498,10 @@ reducedMotion.addEventListener('change',()=>{
   <div class="lit-head"><div class="lit-identity"><span class="lit-face" aria-hidden="true"></span><strong>Lit responde tus dudas</strong></div><button type="button" aria-label="Cerrar chat"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
   <div class="lit-body">
     <p class="lit-welcome">¡Hola! Soy Lit. Elegí una pregunta o escribime tu consulta.</p>
-    <details class="lit-faq" open><summary>Preguntas frecuentes<svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></summary><div class="lit-choices"></div></details>
+    <section class="lit-faq" aria-labelledby="lit-faq-title"><h3 id="lit-faq-title">Preguntas frecuentes</h3><div class="lit-choices"></div></section>
     <div role="log" aria-live="polite" aria-label="Conversación con Lit" class="lit-history"></div>
   </div>
-  <form class="lit-form"><input aria-label="Tu pregunta" placeholder="Escribí tu pregunta…" maxlength="300" required autocomplete="off"><button type="submit">Enviar<svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Zm3 8h14"/></svg></button></form>
+  <form class="lit-form"><input aria-label="Tu pregunta" placeholder="Escribí tu pregunta…" maxlength="300" required autocomplete="off"><button type="submit" aria-label="Enviar pregunta" title="Enviar pregunta"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 17 8-17 8 3-8-3-8Zm3 8h14"/></svg></button></form>
 </section>
 <button type="button" class="lit-toggle" aria-expanded="false" aria-controls="lit-box"><span class="lit-face" aria-hidden="true"></span><span>Lit responde tus dudas</span></button>
 </aside><script>
@@ -526,7 +526,6 @@ function reply(q,f){
  const text=document.createElement('p');text.textContent=f[1];answer.append(text);
  if(f[3]){const link=document.createElement('a');link.textContent=f[3];link.href=f[4];link.target='_blank';link.rel='noopener noreferrer';answer.append(link)}
  exchange.append(question,answer);log.append(exchange);
- $('.lit-faq').open=false;
  body.scrollTop=body.scrollHeight;
  input.focus({preventScroll:true});
 }
