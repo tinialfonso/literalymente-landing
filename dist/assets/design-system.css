@@ -171,3 +171,18 @@ header nav>a:not(.button):hover{color:var(--ds-brand-ink);text-decoration:underl
 .chapter-coral .button:not(.light):hover{background:#12567d}
 /* Reserve room for Miranda's persistent FAQ launcher, including mobile safe areas. */
 footer{padding-bottom:max(96px,calc(76px + env(safe-area-inset-bottom)))}
+/* Recognition chapter: a compact editorial rail beside two related proofs. */
+#reconocimientos{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.65fr);gap:48px;align-items:start}
+#reconocimientos .recognition-heading{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:24px;margin:0;padding-top:4px;min-width:0}
+#reconocimientos .recognition-heading h2{font-size:clamp(1.9rem,2.5vw,2.4rem);line-height:1.25;letter-spacing:-.04em;margin:0}
+#reconocimientos .recognition-heading .section-character{width:180px;margin:0;align-self:flex-start}
+#reconocimientos .rec-panel{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+#reconocimientos .rec-panel>div{padding:28px;gap:16px;min-height:0;height:auto;border-radius:var(--ds-radius-card);box-shadow:none}
+#reconocimientos .rec-panel>div:first-child{background:var(--ds-surface-quiet);border-color:var(--ds-border);border-left:4px solid var(--ds-brand-sky);padding-left:25px}
+#reconocimientos .rec-panel>div:last-child{background:var(--ds-surface)}
+#reconocimientos .rec-panel h3{font-size:1.125rem;line-height:1.5;letter-spacing:-.02em;margin:0;max-width:42ch}
+#reconocimientos .rec-panel p{font-size:1rem;line-height:1.75;margin:0;max-width:62ch}
+#reconocimientos .rec-panel img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:4px 0 0}
+@media(max-width:1000px){#reconocimientos{grid-template-columns:1fr;gap:24px}#reconocimientos .recognition-heading{flex-direction:row;align-items:center;justify-content:space-between;padding:0;gap:24px}#reconocimientos .recognition-heading h2{font-size:clamp(1.8rem,4.2vw,2.4rem)}#reconocimientos .recognition-heading .section-character{width:120px;align-self:auto}#reconocimientos .rec-panel{grid-template-columns:1fr 1fr;gap:20px;align-items:start}#reconocimientos .rec-panel>div{padding:24px}#reconocimientos .rec-panel>div:first-child{padding-left:21px}}
+@media(max-width:700px){#reconocimientos{gap:24px}#reconocimientos .recognition-heading{gap:12px}#reconocimientos .recognition-heading h2{font-size:clamp(1.65rem,5.8vw,2rem)}#reconocimientos .recognition-heading .section-character{width:96px}#reconocimientos .rec-panel{grid-template-columns:1fr;gap:16px}#reconocimientos .rec-panel>div{padding:24px}#reconocimientos .rec-panel>div:first-child{padding-left:21px}#reconocimientos .rec-panel h3{font-size:1.125rem}}
+@media(min-width:1001px){#reconocimientos .recognition-heading{align-self:center;padding-top:0}}
