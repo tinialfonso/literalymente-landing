@@ -227,3 +227,27 @@ footer{padding-bottom:max(96px,calc(76px + env(safe-area-inset-bottom)))}
 .lit-head button:focus-visible,.lit-toggle:focus-visible{outline-color:var(--ds-selected)}
 @media(max-width:500px){.lit-widget{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom))}.lit-box{width:calc(100vw - 24px);height:min(660px,calc(100dvh - 106px));border-radius:20px;margin-bottom:10px}.lit-toggle{min-height:54px;font-size:.875rem;padding:7px 16px 7px 8px}.lit-head{padding:16px;gap:10px}.lit-identity{gap:10px}.lit-identity strong{font-size:.9375rem}.lit-body{padding:20px}.lit-answer{padding:18px}.lit-form{padding:14px;gap:8px}.lit-form>button{padding:12px}.lit-form>button .ds-icon{display:none}}
 @media(prefers-reduced-motion:reduce){.lit-box:not([hidden]){animation:none}.lit-widget button,.lit-faq>summary>.ds-icon{transition:none}}
+/* Integrated recognition content, with one quiet rule instead of separate cards. */
+#reconocimientos .rec-panel{display:grid;grid-template-columns:1fr;background:none;border:0;border-left:1px solid var(--ds-border);border-radius:0;padding:0 0 0 32px;gap:28px;box-shadow:none}
+#reconocimientos .rec-panel>div,#reconocimientos .rec-panel>div:first-child,#reconocimientos .rec-panel>div:last-child{background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:18px}
+#reconocimientos .rec-panel>div:last-child{border-top:1px solid var(--ds-border);padding-top:26px}
+#reconocimientos .rec-panel h3{max-width:none}
+#reconocimientos .rec-panel h3 a{display:inline-block;white-space:nowrap}
+#reconocimientos .recognition-logos{position:relative;width:100%;aspect-ratio:922/133;overflow:hidden}
+#reconocimientos .recognition-logos img{position:absolute;top:0;left:0;width:100%;height:auto;max-height:none;margin:0;transform:translateY(-37.5587%)}
+/* Keep the section introduction attached to its title. */
+.evaluation-section .section-title{display:block;max-width:760px;margin-bottom:32px}
+.evaluation-section .section-title h2{max-width:none}
+.evaluation-section .section-title p{max-width:62ch;margin:18px 0 0;justify-self:auto;font-size:1rem;line-height:1.75}
+/* The privacy proof belongs to the dark trust band, not a separate white card. */
+.trust-section .trust-privacy{border-left:1px solid #ffffff36;padding-left:32px}
+.trust-section .privacy-mark{background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:20px;color:var(--ds-on-dark)}
+.trust-section .privacy-mark figcaption{color:var(--ds-on-dark);line-height:1.75}
+.trust-section .privacy-mark strong{color:var(--ds-on-dark);margin-bottom:8px}
+.trust-section .privacy-seal{border-radius:50%;background:transparent;overflow:hidden;flex-basis:64px;width:64px;height:64px}
+/* Brand-value band returns to coral as requested. */
+.strip{background:var(--ds-surface-coral);color:var(--ds-brand-ink)}
+/* Only the hero uses the page-turn sequence; the chatbot keeps its existing avatar. */
+.hero-refresh .mascot-sprite{background-image:url('characters/reading-pages.png');background-size:300% 200%;background-position:0% 0%}
+@media(max-width:1000px){#reconocimientos .rec-panel{grid-template-columns:1fr;border-left:0;padding-left:0;gap:26px}.trust-section .trust-privacy{padding-left:24px}}
+@media(max-width:700px){.trust-section .trust-privacy{border-left:0;border-top:1px solid #ffffff36;padding:26px 0 0}.trust-section .privacy-mark{padding:0;gap:18px;background:none}.evaluation-section .section-title p{margin-top:16px}.evaluation-section .section-title{margin-bottom:28px}}

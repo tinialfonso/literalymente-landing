@@ -302,7 +302,7 @@ footer{padding-bottom:76px}
     <div class="actions"><a class="button" href="#primera-mirada">Ver cómo funciona</a><a class="button light" href="#piloto">Consultar por el piloto</a></div>
     <div class="note"><span class="brand-mark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></span> Una mirada inclusiva. Un futuro con más oportunidades.</div>
   </div>
-  <div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Hacer que el cerebro salude con la mano"></button></div><div class="tag one"><span class="tag-icon" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span> Todas las mentes cuentan</div></div></div>
+  <div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Ver a Lit pasar las páginas del libro"></button></div><div class="tag one"><span class="tag-icon" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span> Todas las mentes cuentan</div></div></div>
 </section>
 <div class="chapter chapter-trust"><section class="section trust-section" aria-label="Experiencia y protección de datos">
   <div class="trust-metrics"><div class="metrics">
@@ -353,7 +353,7 @@ footer{padding-bottom:76px}
   <div class="recognition-heading"><h2 id="titulo-reconocimientos">Reconocimientos</h2><div class="section-character" data-gesture="clap" aria-hidden="true"><div class="character-actor"></div></div></div>
   <div class="rec-panel"><div><h3>Participación de Literalymente en el <a href="assets/foro-naciones-unidas.mp4" target="_blank" rel="noopener">foro de Naciones Unidas</a></h3>
   <p lang="en"><a href="https://webtv.un.org/en/asset/k1o/k1oc4m7188" target="_blank" rel="noopener noreferrer">Sixth session of the Forum on Human Rights</a>: Democracy and the Rule of Law: Education for civic participation – fostering knowledge and critical thinking.</p></div>
-  <div><h3>Reconocimientos de la herramienta</h3><img loading="lazy" src="assets/reconocimientos.webp" width="922" height="213" alt="GESAwards, ganador nórdico 2026. Miembro de Education Finland. USC Rossier School of Education. Finalista de los GESS Education Awards 2026."></div></div>
+  <div><h3>Reconocimientos de la herramienta</h3><div class="recognition-logos"><img loading="lazy" src="assets/reconocimientos.webp" width="922" height="213" alt="GESAwards, ganador nórdico 2026. Miembro de Education Finland. USC Rossier School of Education. Finalista de los GESS Education Awards 2026."></div></div></div>
 </section></div>
 <div class="chapter chapter-coral"><section class="section" id="piloto">
   <div class="chapter-heading"><div class="eyebrow"><span class="dot"></span> Piloto · Marzo de 2027</div>
@@ -375,7 +375,7 @@ footer{padding-bottom:76px}
 </section></div></main><footer><a class="wordmark" href="#">Literal<i>y</i><em>mente</em></a><small>© <span id="year">2026</span> Literalymente</small></footer><script>const m=document.querySelector('.menu'),n=document.querySelector('nav');m.addEventListener('click',()=>{const v=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',v);n.classList.toggle('open',v)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.setAttribute('aria-expanded','false');n.classList.remove('open')}));document.getElementById('year').textContent=new Date().getFullYear();
 const mascot = document.querySelector('.mascot-sprite');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const waveFrames = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%', '50% 100%', '0% 100%', '100% 0%', '50% 0%', '0% 0%'];
+const waveFrames = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%', '0% 0%'];
 const flightVideo = document.querySelector('.flight video');
 if (!reducedMotion.matches) flightVideo.play().catch(() => {});
 let waveAnimation;
@@ -384,11 +384,16 @@ function wave() {
   if (reducedMotion.matches) return;
   waveAnimation = mascot.animate(
     waveFrames.map(backgroundPosition => ({ backgroundPosition, easing: 'steps(1,end)' })),
-    { duration: 1800 }
+    { duration: 2100, iterations: 2 }
   );
 }
 mascot.addEventListener('click', wave);
-window.addEventListener('load', wave, { once: true });
+const readingObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting)wave();else waveAnimation?.cancel();
+}),{threshold:.4});
+const readingImage=new Image();readingImage.src='assets/characters/reading-pages.png';
+readingImage.addEventListener('load',()=>readingObserver.observe(mascot),{once:true});
+if(readingImage.complete&&readingImage.naturalWidth)readingObserver.observe(mascot);
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) waveAnimation?.cancel();
 });
