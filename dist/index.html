@@ -108,11 +108,173 @@
 .trust-section .privacy-mark figcaption{font-size:.875rem;line-height:1.65}
 @media(max-width:900px){.hero-refresh{gap:25px;padding-top:45px;padding-bottom:45px}.hero-refresh h1{font-size:clamp(3rem,6.5vw,4.5rem)}.hero-refresh .art{min-height:350px}.learning-intro{gap:40px}.trust-section{gap:24px}.trust-section .privacy-mark{display:block}.trust-section .privacy-seal{display:block;margin-bottom:14px}}
 @media(max-width:650px){.hero-refresh{grid-template-columns:1fr;gap:28px}.hero-refresh h1{font-size:clamp(3.2rem,13vw,4.2rem)}.hero-refresh .hero-subtitle{font-size:1.5rem;max-width:27ch}.hero-refresh .art{min-height:340px;margin-top:0}.hero-refresh .hero-aside{max-width:410px;width:100%;margin:auto}.learning-intro{grid-template-columns:1fr;gap:26px;padding-top:44px;padding-bottom:44px}.learning-intro h2 br{display:none}.learning-description p{font-size:1rem}.learning-results{padding-top:48px;padding-bottom:40px}.results-grid{grid-template-columns:1fr;gap:18px}.result-panel{padding:28px 25px}.trust-section{grid-template-columns:1fr;gap:30px;padding-top:0;padding-bottom:45px}.trust-section .metrics{gap:14px}.trust-section .metrics p{font-size:.8125rem}.trust-section .privacy-mark{display:flex}.trust-section .privacy-seal{margin:0;flex-basis:90px}}
-.hero-refresh h1,.strip span:first-child{color:var(--coral)}
-.hero-aside .trust-section{display:grid;grid-template-columns:1fr;gap:14px;padding:0;margin:0}
-.hero-aside .metrics{gap:10px}
-.hero-aside .privacy-mark{display:flex;padding:12px;gap:12px;background:#f2f1ef;max-width:100%}
-.hero-aside .privacy-seal{display:block;flex:0 0 64px;width:64px;height:64px;margin:0;overflow:hidden}
+
+/* A stronger brand palette, with light surfaces reserved for reading. */
+:root{--surface-sky:#a8dff0;--surface-coral:#ffb09a;--surface-blue:#0b4d75;--surface-mint:#7dcbb8}
+.blob{background:var(--surface-sky)}
+.result-panel{background:var(--surface-sky);border-color:#0b4d7530}
+.result-panel:nth-child(2){background:var(--surface-coral);border-color:#b74e3930}
+.result-panel p{color:#234a60}
+.sponsor{background:var(--surface-sky)}
+.trust-section .privacy-mark{background:#e4f2f7}
+.evaluation-section .section-title{align-items:start}
+.evaluation-section .section-title h2{max-width:14ch}
+.evaluation-shell{border:1px solid #083f6530;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 14px 45px #083f6508}
+.eval-icon{width:25px;height:25px;flex-shrink:0;display:block}
+.evaluation-tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:10px;gap:8px;background:var(--blue)}
+.evaluation-tabs button{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;padding:20px 14px;color:white;background:transparent;border:0;border-radius:12px;cursor:pointer;font-weight:600;font-size:1rem;line-height:1.4;transition:background .2s,color .2s}
+.evaluation-tabs button:hover{background:#ffffff18}
+.evaluation-tabs button[aria-selected=true]{background:var(--surface-coral);color:var(--blue)}
+.evaluation-panel{padding:36px}
+.evaluation-shell.is-interactive .evaluation-panel[hidden],.evaluation-shell.is-interactive .area-panel[hidden]{display:none}
+.eval-fallback-heading{font-size:1.5rem;margin:0 0 24px}
+.is-interactive .eval-fallback-heading{display:none}
+.area-explorer{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.6fr);gap:28px}
+.area-tabs{display:flex;flex-direction:column;gap:9px}
+.area-tabs button{border:1px solid #083f6525;border-radius:10px;background:#fff;color:var(--blue);padding:18px;display:flex;align-items:center;gap:13px;text-align:left;font-size:1rem;line-height:1.4;cursor:pointer;transition:background .2s,border-color .2s}
+.area-tabs button:hover{background:#e0f2fa}
+.area-tabs button[aria-selected=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.area-indicator{margin-left:auto;font-size:21px;font-weight:400}
+.area-tabs [aria-selected=true] .area-indicator{transform:rotate(45deg)}
+.area-content{background:var(--surface-sky);border-radius:15px;min-height:390px;padding:32px 38px;display:grid;align-items:center}
+.area-panel h3{font:600 1.65rem/1.3 Manrope,sans-serif;letter-spacing:-.6px;margin:22px 0 15px;color:var(--blue)}
+.area-panel p,.report-row p,.detail-copy p{font-size:1rem;line-height:1.85;margin:0;color:#21465c}
+.area-panel strong,.report-row strong,.detail-copy strong{color:var(--blue);font-weight:700}
+.area-art{width:96px;height:96px;background:var(--blue);color:white;border-radius:25px;display:grid;place-items:center;box-shadow:10px 10px 0 #ffffff65}
+.area-art .eval-icon{width:52px;height:52px;stroke-width:1.2}
+.report-banner{background:var(--surface-coral);border-radius:12px;padding:24px;display:flex;gap:18px;align-items:center;color:var(--blue);margin-bottom:18px}
+.report-banner p{font-size:1.25rem;line-height:1.5;margin:0}
+.report-banner .eval-icon{width:34px;height:34px}
+.report-rows{display:grid;gap:0;margin-bottom:28px}
+.report-row{display:flex;gap:22px;align-items:start;padding:24px 0;border-bottom:1px solid #083f651c}
+.eval-round{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--surface-sky);color:var(--blue);display:grid;place-items:center}
+.classroom-guide{display:grid;gap:12px}
+.classroom-guide details{border:1px solid #083f6528;border-radius:12px;overflow:hidden}
+.classroom-guide details[open]{border-color:#0b4d7560;background:#e6f4f9}
+.classroom-guide summary{display:flex;gap:16px;align-items:center;list-style:none;cursor:pointer;padding:23px 24px;font-size:1.125rem;font-weight:600;color:var(--blue)}
+.classroom-guide summary::-webkit-details-marker{display:none}
+.detail-toggle{margin-left:auto;font-size:26px;font-weight:400;transition:transform .2s}
+.classroom-guide details[open] .detail-toggle{transform:rotate(45deg)}
+.detail-copy{padding:0 26px 26px 65px;max-width:82ch}
+.evaluation-shell button:focus-visible,.classroom-guide summary:focus-visible{outline:3px solid #c84230;outline-offset:-4px}
+@media(max-width:900px){.evaluation-tabs button{font-size:.875rem;padding:16px 10px;gap:8px}.evaluation-panel{padding:24px}.area-explorer{grid-template-columns:1fr 1.4fr;gap:20px}.area-content{padding:28px}.area-tabs button{padding:15px;font-size:.9375rem}}
+@media(max-width:650px){.evaluation-section .section-title h2{max-width:none}.evaluation-shell{border-radius:15px}.evaluation-tabs{gap:5px;padding:7px}.evaluation-tabs button{flex-direction:column;text-align:center;font-size:.8125rem;padding:13px 5px;gap:9px}.evaluation-tabs .eval-icon{width:23px;height:23px}.evaluation-panel{padding:18px}.area-explorer{grid-template-columns:1fr;gap:18px}.area-tabs{flex-direction:row;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}.area-tabs button{flex-shrink:0;padding:12px 14px;font-size:.875rem;gap:8px}.area-indicator{display:none}.area-tabs .eval-icon{width:20px;height:20px}.area-content{min-height:340px;padding:27px 24px}.area-art{width:72px;height:72px;border-radius:20px}.area-art .eval-icon{width:42px;height:42px}.area-panel h3{font-size:1.4rem}.report-banner{padding:20px;align-items:start}.report-banner p{font-size:1.0625rem}.report-row{gap:14px}.report-row p{font-size:1rem}.eval-round{width:38px;height:38px;flex-basis:38px}.eval-round .eval-icon{width:21px;height:21px}.classroom-guide summary{font-size:1rem;padding:19px 16px;gap:12px}.detail-copy{padding:0 20px 23px}.evaluation-panel>.button{font-size:.875rem;gap:10px;width:100%}}
+
+/* Shared page rhythm: one content grid, clear full-width chapters. */
+:root{--content-width:1200px;--page-gutter:clamp(24px,4.5vw,60px);--chapter-space:clamp(64px,7vw,104px);--layout-gap:clamp(28px,4vw,64px);--rule:#083f6524}
+body{background:#fff}
+header,.hero-refresh,.section,footer{width:100%;max-width:var(--content-width);margin-inline:auto;padding-inline:var(--page-gutter)}
+header{height:96px;border-bottom:1px solid var(--rule);gap:28px;position:relative;z-index:5;background:#fff}
+header nav{gap:24px;font-size:.875rem}
+header .wordmark{font-size:28px}
+header .button{min-height:48px;padding:13px 20px}
+h2{font-size:clamp(2rem,3.4vw,2.75rem);line-height:1.2;letter-spacing:-.045em;text-wrap:balance}
+p{overflow-wrap:break-word}
+.eyebrow{font-size:.8125rem;line-height:1.5;letter-spacing:1.6px}
+.section{padding-block:var(--chapter-space)}
+.chapter{position:relative;border-top:1px solid transparent}
+.chapter-white{background:#fff}
+.chapter-cloud{background:#edf5f8;border-color:#d4e6ed}
+.chapter-sky{background:#bce3f0;border-color:#9ccee0}
+.chapter-coral{background:#ffb5a3;border-color:#ee9b87}
+.chapter-trust{background:var(--blue);color:#fff}
+.hero-refresh{padding-block:clamp(48px,6vw,80px);gap:var(--layout-gap);background:#fff}
+.hero-refresh .hero-copy{max-width:590px}
+.hero-refresh h1{margin-block:20px 24px}
+.hero-refresh .hero-subtitle{margin-bottom:24px}
+.hero-refresh .actions{margin-top:28px;gap:12px}
+.hero-refresh .note{margin-top:24px;max-width:none}
+.hero-refresh .art{min-height:420px;width:100%;max-width:470px;margin:0 auto}
+.hero-refresh .tag{font-size:.8125rem;padding:13px 16px}
+.hero-refresh .tag.one{left:0;top:45px}
+.button{min-height:50px;font-size:.9375rem;line-height:1.4;padding:15px 22px;border-radius:9px;text-align:center;gap:12px}
+.actions{gap:14px;row-gap:12px;align-items:center}
+.learning-intro{border:0;grid-template-columns:1fr 1.2fr;gap:var(--layout-gap);align-items:center}
+.learning-intro h2,.results-heading h2{font-size:clamp(2rem,3.4vw,2.75rem);margin-top:16px}
+.learning-description{border-left:3px solid var(--coral);padding-left:30px}
+.learning-description p{font-size:1.125rem;line-height:1.8}
+.learning-results{padding-block:var(--chapter-space)}
+.results-heading{margin-bottom:36px;max-width:700px}
+.results-grid{gap:24px;align-items:stretch}
+.result-panel{padding:34px;border-radius:18px;display:flex;flex-direction:column}
+.result-symbol{margin-bottom:22px}
+.result-panel h3{min-height:2.7em;margin-bottom:16px;font-size:1.375rem}
+.result-panel p{font-size:1rem;line-height:1.8}
+.trust-section{padding-block:46px;grid-template-columns:1.15fr 1fr;gap:48px}
+.trust-section .metrics{gap:22px;align-items:start}
+.trust-section .metrics p{color:#e5f3fa;font-size:.875rem}
+.trust-section .metrics strong{color:#fff;font-size:clamp(1.65rem,2.8vw,2.2rem);margin-bottom:10px}
+.trust-section .privacy-mark{max-width:none;padding:24px;background:#fff;border:0;border-radius:14px;gap:16px;display:flex;margin:0}
+.trust-section .privacy-seal{flex:0 0 64px;width:64px;max-width:64px;height:64px;margin:0}
+.trust-section .privacy-mark figcaption{font-size:.875rem;line-height:1.6;color:var(--blue)}
+.trust-section .privacy-mark strong{margin-bottom:6px}
+.strip{background:var(--surface-coral);color:var(--blue);gap:clamp(24px,5vw,72px);padding:22px var(--page-gutter);font-size:.875rem;border:0}
+.strip b{color:var(--blue)}
+.evaluation-section>.eyebrow{margin-bottom:16px}
+.evaluation-section .section-title{display:grid;grid-template-columns:1fr 1fr;gap:var(--layout-gap);align-items:end;margin-bottom:36px}
+.evaluation-section .section-title h2{max-width:16ch;margin:0;font-size:clamp(2rem,3.4vw,2.75rem)}
+.evaluation-section .section-title p{margin:0;font-size:1rem;line-height:1.75;max-width:43ch;justify-self:end}
+.evaluation-shell{border-radius:18px;box-shadow:0 12px 40px #083f650a}
+.evaluation-panel{padding:32px}
+.area-explorer{gap:24px;grid-template-columns:minmax(230px,.9fr) minmax(0,1.5fr)}
+.area-tabs{gap:10px}
+.area-tabs button{min-height:64px;padding:16px}
+.area-content{padding:34px;min-height:390px}
+.area-panel h3{margin:26px 0 16px}
+.area-panel p{line-height:1.85}
+.report-row{padding:24px 0}
+.classroom-guide{gap:14px}
+#nosotras{padding-block:var(--chapter-space);grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--layout-gap);align-items:start}
+.flight{padding:16px;border:1px solid #083f6524;border-radius:20px;background:#fff;align-self:start;margin-top:0}
+.flight video{aspect-ratio:16/10;object-fit:contain;border-radius:10px}
+.mission-copy>.eyebrow{margin-bottom:16px}
+.mission-copy h2{margin:0 0 24px}
+.mission-copy>p{font-size:1rem;line-height:1.8;margin:0 0 30px}
+.mission-copy h3{font-size:1.125rem;margin:0 0 20px;line-height:1.5}
+.founders{gap:16px;align-items:start}
+.founders>div{padding:18px 14px;background:#ffffffd9;border:1px solid #083f651c;border-radius:14px;height:100%}
+.founders img{width:72px;height:72px;object-fit:cover;margin-bottom:16px}
+.founders h4{font-size:1rem;line-height:1.4;margin:0 0 8px}
+.founders p{font-size:.875rem;line-height:1.6;margin:0}
+#reconocimientos{padding-block:var(--chapter-space)}
+#reconocimientos h2{margin:0 0 36px}
+.rec-panel{gap:24px;grid-template-columns:1fr 1fr;align-items:stretch}
+.rec-panel>div{padding:30px;border:1px solid var(--rule);border-radius:16px;background:#f6fafc;display:flex;flex-direction:column;gap:20px;min-width:0}
+.rec-panel h3{font-size:1.2rem;line-height:1.5;margin:0;letter-spacing:-.02em}
+.rec-panel p{font-size:1rem;line-height:1.8;margin:0;color:var(--muted)}
+.rec-panel img{margin-block:auto;object-fit:contain;max-height:180px}
+#piloto,#padrinazgo>.section{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--layout-gap);padding-block:var(--chapter-space);align-items:start}
+.chapter-heading>.eyebrow{margin-bottom:16px}
+#piloto h2,#padrinazgo h2{font-size:clamp(2rem,3.4vw,2.75rem);max-width:16ch;margin:0;line-height:1.2}
+#piloto .chapter-copy>p,#padrinazgo .chapter-copy>p{font-size:1.0625rem;line-height:1.8;margin:0 0 24px;max-width:58ch}
+#piloto .actions{margin-top:30px;align-items:stretch;flex-direction:column;max-width:360px}
+#piloto .actions>.button{width:100%}
+.sponsor{background:#0b4d75;border-top:1px solid #083f65;color:white}
+#padrinazgo p{color:#e4f2fa}
+#padrinazgo strong{color:#ffb5a3}
+#padrinazgo .button{background:var(--surface-coral);color:var(--blue);margin-top:6px}
+#padrinazgo .button:hover{background:#ffc3b5}
+.chapter-contact{background:#f1f7fa;border-top:1px solid #d5e6ef}
+#contacto{padding-block:var(--chapter-space)}
+#contacto h2{margin:0 0 32px;font-size:clamp(2.6rem,5vw,4rem)}
+#contacto .actions{margin:0 auto;max-width:880px;gap:16px;align-items:stretch;justify-content:center}
+#contacto .actions>.button{flex:1 1 230px;max-width:320px}
+#contacto>p{font-size:1rem;margin:30px 0 0}
+footer{padding-block:30px;border-top:1px solid var(--rule);align-items:center;background:white}
+footer .wordmark{font-size:26px}footer small{font-size:.875rem}
+@media(max-width:1000px){header nav{gap:16px;font-size:.8125rem}.wordmark{font-size:25px}.founders{grid-template-columns:1fr}.founders>div{display:grid;grid-template-columns:64px 1fr;column-gap:14px;padding:16px}.founders img{width:64px;height:64px;grid-row:span 2;margin:0}.founders h4{align-self:end}.founders p{font-size:.875rem}.trust-section{gap:28px}.trust-section .metrics{gap:14px}.evaluation-tabs button{font-size:.875rem}.rec-panel>div{padding:24px}}
+@media(max-width:800px){header nav{gap:12px;font-size:.75rem}header .button{padding:12px;font-size:.8125rem}header .wordmark{font-size:25px}.hero-refresh .art{min-height:350px}.hero-refresh .tag{font-size:.75rem}.area-explorer{grid-template-columns:minmax(200px,.9fr) minmax(0,1.5fr)}.area-content{padding:26px}.evaluation-panel{padding:24px}}
+@media(max-width:700px){header{height:80px}.menu{display:block}header nav{display:none;position:absolute;inset:80px 0 auto;background:white;padding:24px;box-shadow:0 15px 25px #083f6512;font-size:1rem;z-index:10}header nav.open{display:flex;flex-direction:column;align-items:stretch;gap:22px}header nav .button{font-size:1rem}.hero-refresh{grid-template-columns:1fr;gap:24px}.hero-refresh .hero-copy{max-width:none}.hero-refresh .art{min-height:330px;max-width:390px}.hero-refresh .hero-subtitle{max-width:30ch}.learning-intro{grid-template-columns:1fr;gap:28px}.learning-description{padding-left:22px}.learning-intro h2 br{display:none}.learning-results .results-grid{grid-template-columns:1fr}.result-panel h3{min-height:0}.trust-section{grid-template-columns:1fr;gap:28px;padding-block:38px}.trust-section .metrics strong{font-size:1.8rem}.trust-section .privacy-mark{padding:22px}.strip{gap:14px 24px;font-size:.8125rem;flex-wrap:wrap}.evaluation-section .section-title{grid-template-columns:1fr;gap:20px}.evaluation-section .section-title h2{max-width:none}.evaluation-section .section-title p{max-width:none;justify-self:start}.area-explorer{grid-template-columns:1fr}.area-tabs{flex-direction:row;overflow-x:auto;padding-bottom:8px}.area-tabs button{flex-shrink:0;min-height:48px;font-size:.875rem;padding:12px 14px}.area-indicator{display:none}.area-content{min-height:350px}.evaluation-tabs button{flex-direction:column;text-align:center;gap:8px;padding:14px 7px;font-size:.8125rem}.evaluation-panel{padding:18px}#nosotras{grid-template-columns:1fr;gap:32px}.flight{max-width:560px;width:100%;margin:auto}.mission-copy h2{margin-bottom:22px}.founders{gap:12px}.rec-panel{grid-template-columns:1fr;gap:18px}.rec-panel>div{padding:25px}.rec-panel img{margin:4px 0;max-height:none}#piloto,#padrinazgo>.section{grid-template-columns:1fr;gap:28px}#piloto h2,#padrinazgo h2{max-width:22ch}#piloto .actions{max-width:none}.chapter-copy .actions>.button{min-width:0}#contacto .actions{flex-direction:column;max-width:400px}#contacto .actions>.button{flex:auto;width:100%;max-width:none}footer{flex-direction:row;flex-wrap:wrap;gap:16px}footer small{font-size:.8125rem}}
+@media(max-width:430px){:root{--chapter-space:56px}.hero-refresh{padding-block:38px}.hero-refresh h1{font-size:3.35rem}.hero-refresh .hero-subtitle{font-size:1.45rem}.hero-refresh .intro{font-size:1rem}.hero-refresh .actions{flex-direction:column;align-items:stretch}.hero-refresh .actions>.button{width:100%}.hero-refresh .note{font-size:.8125rem}.hero-refresh .art{min-height:300px}.hero-refresh .tag.one{top:28px}.hero-refresh .mascot-sprite{width:80%}.learning-description p{font-size:1rem}.result-panel{padding:28px 25px}.trust-section .metrics{gap:12px}.trust-section .metrics p{font-size:.8125rem}.trust-section .metrics strong{font-size:1.5rem}.trust-section .privacy-mark{align-items:flex-start;padding:20px;gap:14px}.trust-section .privacy-mark figcaption{font-size:.8125rem}.area-content{padding:26px 22px}.report-banner{padding:18px}.detail-copy{padding:0 20px 24px}.button{font-size:.9375rem}#piloto .chapter-copy>p,#padrinazgo .chapter-copy>p{font-size:1rem}}
+
+#nosotras .team-section{grid-column:1/-1;min-width:0}
+.team-section>h3{font-size:1.125rem;line-height:1.5;margin:0 0 24px}
+#nosotras .founders{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#nosotras .founders>div{display:block;padding:24px;height:100%}
+#nosotras .founders img{width:72px;height:72px;margin:0 0 18px}
+#nosotras .founders h4{font-size:1rem;margin:0 0 10px;line-height:1.4}
+#nosotras .founders p{font-size:.875rem;line-height:1.7;margin:0}
+@media(max-width:700px){#nosotras .team-section{grid-column:auto}#nosotras .founders{grid-template-columns:1fr;gap:12px}#nosotras .founders>div{display:grid;grid-template-columns:64px 1fr;gap:0 16px;padding:20px}#nosotras .founders img{grid-row:span 2;width:64px;height:64px;margin:0}#nosotras .founders h4{margin:0 0 6px;align-self:end}}
 .lit-widget{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:100;color:var(--blue)}
 .lit-widget button{cursor:pointer}
 .lit-toggle{display:flex;align-items:center;gap:8px;margin-left:auto;border:0;border-radius:40px;padding:7px 16px 7px 7px;background:var(--blue);color:white;box-shadow:0 4px 18px #083f6533;font-weight:700}
@@ -128,8 +290,8 @@
 .lit-body a{color:var(--blue);text-decoration:underline}
 .lit-form input{min-width:0;flex:1;font:inherit;padding:8px;border:1px solid #9db9c7;border-radius:8px}
 footer{padding-bottom:76px}
-</style></head><body>
-<a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button">Conversemos <span>↗</span></a></nav></header>
+</style><link rel="stylesheet" href="assets/design-system.css"></head><body>
+<a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg>Conversemos</a></nav></header>
 <main id="principal">
 <section class="hero hero-refresh" aria-labelledby="hero-title">
   <div class="hero-copy">
@@ -138,18 +300,11 @@ footer{padding-bottom:76px}
     <p class="hero-subtitle"><strong>Visibilizamos el aprendizaje para que ningún alumno se quede atrás.</strong></p>
     <p class="intro hero-questions">¿Qué conviene reforzar con toda la clase?<br>¿Quién necesita un apoyo más específico?</p>
     <div class="actions"><a class="button" href="#primera-mirada">Ver cómo funciona</a><a class="button light" href="#piloto">Consultar por el piloto</a></div>
-    <div class="note"><b>✳</b> Una mirada inclusiva. Un futuro con más oportunidades.</div>
+    <div class="note"><span class="brand-mark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></span> Una mirada inclusiva. Un futuro con más oportunidades.</div>
   </div>
-  <div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true">✳</div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Hacer que el cerebro salude con la mano"></button></div><div class="tag one"><span>✦</span> Todas las mentes cuentan</div><div class="scribble" aria-hidden="true">⤻</div></div><section class="trust-section" aria-label="Experiencia y protección de datos">
-  <div class="trust-metrics"><div class="metrics">
-  <p><strong>1M+</strong>evaluaciones realizadas</p>
-  <p><strong>50.000+</strong>usuarios por año</p>
-  <p><strong>90%+</strong>de retención anual de escuelas</p>
-</div></div>
-  <div class="trust-privacy"><figure class="privacy-mark"><span class="privacy-seal"><img src="assets/proteccion-de-datos.webp" width="790" height="201" alt="Sello de cumplimiento del RGPD de la Unión Europea"></span><figcaption><strong>Protección de datos de los estudiantes</strong>La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.</figcaption></figure></div>
-</section></div>
+  <div class="hero-aside"><div class="art"><div class="blob"></div><div class="spark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></div><div class="mascot"><button type="button" class="mascot-sprite" aria-label="Hacer que el cerebro salude con la mano"></button></div><div class="tag one"><span class="tag-icon" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span> Todas las mentes cuentan</div></div></div>
 </section>
-<section class="section learning-intro" id="primera-mirada" aria-labelledby="learning-title">
+<div class="chapter chapter-white"><section class="section learning-intro" id="primera-mirada" aria-labelledby="learning-title">
   <div class="learning-heading">
     <div class="eyebrow">Una primera mirada</div>
     <h2 id="learning-title">Evaluar es<br> el primer paso.</h2>
@@ -157,83 +312,66 @@ footer{padding-bottom:76px}
   <div class="learning-description">
     <p>Con Literalymente, tu escuela puede evaluar a cursos completos en cinco áreas pedagógicas clave (<span class="areas">lectura, escritura, comprensión oral, funciones ejecutivas y matemática</span>) y obtener <strong>resultados al instante</strong>.</p>
   </div>
-</section>
-<section class="section learning-results" aria-labelledby="results-title">
-  <div class="results-heading"><div class="eyebrow">Del resultado a la acción</div><h2 id="results-title">Información clara.<br> Decisiones con propósito.</h2></div>
+</section></div>
+<div class="chapter chapter-cloud"><section class="section learning-results" aria-labelledby="results-title">
+  <div class="results-heading"><div><div class="eyebrow">Del resultado a la acción</div><h2 id="results-title">Información clara.<br> Decisiones con propósito.</h2></div></div>
   <div class="results-grid">
     <article class="result-panel">
-      <div class="result-symbol" aria-hidden="true">▤</div>
+      <div class="result-symbol ds-icon-badge" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6V3Zm3 5h6m-6 4h6m-6 4h3"/></svg></div>
       <h3>Lo que muestran los informes</h3>
       <p>Los informes muestran las <strong>tendencias de cada curso</strong>, detallan las <strong>fortalezas y dificultades de cada estudiante por habilidad</strong> y ofrecen <strong>referencias internacionales</strong> para interpretar los resultados.</p>
     </article>
     <article class="result-panel">
-      <div class="result-symbol" aria-hidden="true">✳</div>
+      <div class="result-symbol ds-icon-badge" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></div>
       <h3>Lo que puede decidir el equipo docente</h3>
       <p>El equipo docente puede decidir <strong>qué reforzar con toda la clase</strong>, identificar <strong>señales de dificultades de aprendizaje individuales</strong> y ver <strong>qué apoyo ofrecer a cada alumno</strong>.</p>
     </article>
   </div>
-</section>
-
-<div class="strip"><span><b>✳</b> Del dato a la decisión</span><span><b>✳</b> Educación inclusiva</span><span><b>✳</b> Tecnología con propósito</span></div>
-<section class="section" id="propuesta">
-  <div class="eyebrow"><span class="dot"></span> Nuestra propuesta</div>
-  <div class="section-title"><h2>Cómo funciona la evaluación</h2><p>Ayudamos a identificar tempranamente dificultades de aprendizaje y a planificar el trabajo en el aula.</p></div>
-  <div class="cards">
-    <article class="card"><div class="icon" aria-hidden="true">⌕</div><h3>¿Qué evaluamos?</h3><ul>
-      <li>En <strong>lectura</strong>, distinguimos dos habilidades: leer palabras con precisión y fluidez (decodificación) y entender el sentido de un texto (comprensión lectora).</li>
-      <li>En <strong>escritura</strong>, observamos cómo escribe cada alumno palabras sueltas (dictado de palabras) y oraciones completas (dictado de oraciones).</li>
-      <li>En <strong>comprensión oral</strong>, evaluamos qué entiende al escuchar.</li>
-      <li>En <strong>matemática</strong>, vemos cómo compara cantidades (sentido numérico) y resuelve operaciones básicas (cálculo).</li>
-      <li>En <strong>funciones ejecutivas</strong>, exploramos cómo retiene y usa información (memoria de trabajo), piensa antes de responder (control inhibitorio) y adapta su respuesta cuando cambia una regla (flexibilidad cognitiva).</li>
-    </ul></article>
-    <article class="card"><div class="icon" aria-hidden="true">▤</div><h3>¿Qué recibe la escuela?</h3><p><strong>Los resultados están disponibles al instante.</strong></p><ul>
-      <li>Apenas un alumno termina la evaluación, el equipo docente puede ver sus fortalezas en cada habilidad y detectar señales de posibles dificultades de aprendizaje.</li>
-      <li>La vista del curso muestra qué dificultades se repiten y ayuda a decidir qué reforzar con toda la clase.</li>
-      <li>Los informes también incluyen referencias internacionales para interpretar los resultados.</li>
-    </ul><a class="button" href="assets/informe-de-clase-ejemplo.pdf" download>Descargar ejemplo de informe</a></article>
-    <article class="card"><div class="icon" aria-hidden="true">✎</div><h3>¿Cómo se usa en el aula?</h3><ul>
-      <li>Cada área requiere aproximadamente <strong>60 minutos</strong>.</li>
-      <li>Los alumnos realizan las actividades en <strong>laptops o tablets con auriculares</strong> vía internet (no es necesario descargarse un programa). Si la escuela no cuenta con equipos o auriculares suficientes, <strong class="equipamiento">Literalymente se encarga de gestionar lo que falta</strong>.</li>
-      <li>Arquitectura liviana e independiente del hardware, diseñada para una implementación rápida.</li>
-      <li>Los datos son 100% confidenciales. Solamente el colegio tiene acceso al mapeo entre código y alumno.</li>
-      <li>Recomendamos evaluar al inicio, a mitad y al cierre del ciclo lectivo para seguir los avances y ajustar el apoyo que recibe cada alumno.</li>
-    </ul></article>
-  </div>
-</section>
-<section class="section mission" id="nosotras"><div class="flight">
+</section></div>
+<div class="chapter chapter-trust"><section class="section trust-section" aria-label="Experiencia y protección de datos">
+  <div class="trust-metrics"><div class="metrics">
+  <p><strong>1M+</strong>evaluaciones realizadas</p>
+  <p><strong>50.000+</strong>usuarios por año</p>
+  <p><strong>90%+</strong>de retención anual de escuelas</p>
+</div></div>
+  <div class="trust-privacy"><figure class="privacy-mark"><span class="privacy-seal"><img src="assets/proteccion-de-datos.webp" width="790" height="201" alt="Sello de cumplimiento del RGPD de la Unión Europea"></span><figcaption><strong>Protección de datos de los estudiantes</strong>La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.</figcaption></figure></div>
+</section></div>
+<div class="strip"><span><span class="brand-mark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></span> Del dato a la decisión</span><span><span class="brand-mark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></span> Educación inclusiva</span><span><span class="brand-mark" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/></svg></span> Tecnología con propósito</span></div>
+<div class="chapter chapter-white"><section class="section evaluation-section" id="propuesta" aria-labelledby="evaluation-title"><div class="eyebrow"><span class="dot"></span> Nuestra propuesta</div><div class="section-title"><h2 id="evaluation-title">Cómo funciona la evaluación</h2><p>Ayudamos a identificar tempranamente dificultades de aprendizaje y a planificar el trabajo en el aula.</p></div><div class="evaluation-shell"><div class="evaluation-tabs" role="tablist" aria-label="Explorar la evaluación"><button type="button" role="tab" id="eval-tab-0" aria-controls="eval-panel-0" aria-selected="true" tabindex="0"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c-4-4-7 1-6 4-4 1-4 6-1 8-1 4 4 6 7 3 3 3 8 1 7-3 3-2 3-7-1-8 1-3-2-8-6-4v15m-5-8 3 2m7-2-3 2"/></svg><span>¿Qué evaluamos?</span></button><button type="button" role="tab" id="eval-tab-1" aria-controls="eval-panel-1" aria-selected="false" tabindex="-1"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6V3Zm3 5h6m-6 4h6m-6 4h3"/></svg><span>¿Qué recibe la escuela?</span></button><button type="button" role="tab" id="eval-tab-2" aria-controls="eval-panel-2" aria-selected="false" tabindex="-1"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4V4Zm-2 16h20m-12-4v4m4-4v4"/></svg><span>¿Cómo se usa en el aula?</span></button></div><section class="evaluation-panel" id="eval-panel-0" role="tabpanel" aria-labelledby="eval-tab-0"><h3 class="eval-fallback-heading">¿Qué evaluamos?</h3><div class="area-explorer"><div class="area-tabs" role="tablist" aria-label="Áreas pedagógicas" aria-orientation="vertical"><button type="button" role="tab" id="area-tab-0" aria-controls="area-panel-0" aria-selected="true" tabindex="0"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v13a4 4 0 0 0-4-2H4V5Zm18 0h-6a3 3 0 0 0-3 3m0 13a4 4 0 0 1 4-2h5V5"/></svg><span>Lectura</span><span class="area-indicator" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></button><button type="button" role="tab" id="area-tab-1" aria-controls="area-panel-1" aria-selected="false" tabindex="-1"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 16 11-11 4 4L9 20l-5 1 1-5Zm9-9 4 4"/></svg><span>Escritura</span><span class="area-indicator" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></button><button type="button" role="tab" id="area-tab-2" aria-controls="area-panel-2" aria-selected="false" tabindex="-1"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a5 5 0 1 1 10 0c0 4-4 4-4 7a3 3 0 0 1-6 0m4-6a2 2 0 1 1 3 0"/></svg><span>Comprensión oral</span><span class="area-indicator" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></button><button type="button" role="tab" id="area-tab-3" aria-controls="area-panel-3" aria-selected="false" tabindex="-1"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h6M9 5v6m6-3h5M6 17h6m3-2h5m-5 4h5"/></svg><span>Matemática</span><span class="area-indicator" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></button><button type="button" role="tab" id="area-tab-4" aria-controls="area-panel-4" aria-selected="false" tabindex="-1"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c-4-4-7 1-6 4-4 1-4 6-1 8-1 4 4 6 7 3 3 3 8 1 7-3 3-2 3-7-1-8 1-3-2-8-6-4v15m-5-8 3 2m7-2-3 2"/></svg><span>Funciones ejecutivas</span><span class="area-indicator" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></button></div><div class="area-content"><div class="area-panel" id="area-panel-0" role="tabpanel" aria-labelledby="area-tab-0"><div class="area-art" aria-hidden="true"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 0 1 3 3v13a4 4 0 0 0-4-2H4V5Zm18 0h-6a3 3 0 0 0-3 3m0 13a4 4 0 0 1 4-2h5V5"/></svg></div><h3>Lectura</h3><p>En <strong>lectura</strong>, distinguimos dos habilidades: leer palabras con precisión y fluidez (decodificación) y entender el sentido de un texto (comprensión lectora).</p></div><div class="area-panel" id="area-panel-1" role="tabpanel" aria-labelledby="area-tab-1"><div class="area-art" aria-hidden="true"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 16 11-11 4 4L9 20l-5 1 1-5Zm9-9 4 4"/></svg></div><h3>Escritura</h3><p>En <strong>escritura</strong>, observamos cómo escribe cada alumno palabras sueltas (dictado de palabras) y oraciones completas (dictado de oraciones).</p></div><div class="area-panel" id="area-panel-2" role="tabpanel" aria-labelledby="area-tab-2"><div class="area-art" aria-hidden="true"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a5 5 0 1 1 10 0c0 4-4 4-4 7a3 3 0 0 1-6 0m4-6a2 2 0 1 1 3 0"/></svg></div><h3>Comprensión oral</h3><p>En <strong>comprensión oral</strong>, evaluamos qué entiende al escuchar.</p></div><div class="area-panel" id="area-panel-3" role="tabpanel" aria-labelledby="area-tab-3"><div class="area-art" aria-hidden="true"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h6M9 5v6m6-3h5M6 17h6m3-2h5m-5 4h5"/></svg></div><h3>Matemática</h3><p>En <strong>matemática</strong>, vemos cómo compara cantidades (sentido numérico) y resuelve operaciones básicas (cálculo).</p></div><div class="area-panel" id="area-panel-4" role="tabpanel" aria-labelledby="area-tab-4"><div class="area-art" aria-hidden="true"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c-4-4-7 1-6 4-4 1-4 6-1 8-1 4 4 6 7 3 3 3 8 1 7-3 3-2 3-7-1-8 1-3-2-8-6-4v15m-5-8 3 2m7-2-3 2"/></svg></div><h3>Funciones ejecutivas</h3><p>En <strong>funciones ejecutivas</strong>, exploramos cómo retiene y usa información (memoria de trabajo), piensa antes de responder (control inhibitorio) y adapta su respuesta cuando cambia una regla (flexibilidad cognitiva).</p></div></div></div></section><section class="evaluation-panel" id="eval-panel-1" role="tabpanel" aria-labelledby="eval-tab-1"><h3 class="eval-fallback-heading">¿Qué recibe la escuela?</h3><div class="report-banner"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7l0-7Z"/></svg><p><strong>Los resultados están disponibles al instante.</strong></p></div><div class="report-rows"><div class="report-row"><span class="eval-round"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6V3Zm3 5h6m-6 4h6m-6 4h3"/></svg></span><p>Apenas un alumno termina la evaluación, el equipo docente puede ver sus fortalezas en cada habilidad y detectar señales de posibles dificultades de aprendizaje.</p></div><div class="report-row"><span class="eval-round"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6 8v-2c0-4 12-4 12 0v2m2-15a3 3 0 0 1 0 6m1 4c3 0 4 1 4 3v2"/></svg></span><p>La vista del curso muestra qué dificultades se repiten y ayuda a decidir qué reforzar con toda la clase.</p></div><div class="report-row"><span class="eval-round"><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg></span><p>Los informes también incluyen referencias internacionales para interpretar los resultados.</p></div></div><a class="button" href="assets/informe-de-clase-ejemplo.pdf" download><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18H6V3Zm3 5h6m-6 4h6m-6 4h3"/></svg>Descargar ejemplo de informe</a></section><section class="evaluation-panel" id="eval-panel-2" role="tabpanel" aria-labelledby="eval-tab-2"><h3 class="eval-fallback-heading">¿Cómo se usa en el aula?</h3><div class="classroom-guide"><details open><summary><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v6l4 2"/></svg><span>Duración</span><span class="detail-toggle" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></summary><div class="detail-copy"><p>Cada área requiere aproximadamente <strong>60 minutos</strong>.</p></div></details><details><summary><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H4V4Zm-2 16h20m-12-4v4m4-4v4"/></svg><span>Dispositivos y equipamiento</span><span class="detail-toggle" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></summary><div class="detail-copy"><p>Los alumnos realizan las actividades en <strong>laptops o tablets con auriculares</strong> vía internet (no es necesario descargarse un programa). Si la escuela no cuenta con equipos o auriculares suficientes, <strong class="equipamiento">Literalymente se encarga de gestionar lo que falta</strong>.</p></div></details><details><summary><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7l0-7Z"/></svg><span>Implementación</span><span class="detail-toggle" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></summary><div class="detail-copy"><p>Arquitectura liviana e independiente del hardware, diseñada para una implementación rápida.</p></div></details><details><summary><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Zm-4 9 3 3 5-6"/></svg><span>Confidencialidad</span><span class="detail-toggle" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></summary><div class="detail-copy"><p>Los datos son 100% confidenciales. Solamente el colegio tiene acceso al mapeo entre código y alumno.</p></div></details><details><summary><svg class="eval-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg><span>Seguimiento</span><span class="detail-toggle" aria-hidden="true"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></span></summary><div class="detail-copy"><p>Recomendamos evaluar al inicio, a mitad y al cierre del ciclo lectivo para seguir los avances y ajustar el apoyo que recibe cada alumno.</p></div></details></div></section></div></section></div>
+<div class="chapter chapter-sky"><section class="section mission" id="nosotras"><div class="flight">
   <video controls muted playsinline loop preload="metadata" poster="assets/vuelo-portada.webp" aria-label="Vuelo de Helsinki, Finlandia, a Buenos Aires, Argentina"><source src="assets/vuelo-finlandia-argentina.mp4" type="video/mp4"></video>
 </div><div class="mission-copy"><div class="eyebrow"><span class="dot"></span> Quiénes somos</div><h2>De Finlandia al aula argentina</h2>
 <p>Junto a un <strong>equipo pedagógico de Finlandia</strong> que lleva más de diez años investigando, desarrollando y validando evaluaciones en escuelas, Literalymente adapta ese trabajo a las aulas argentinas.</p>
-<h3>Fundadoras de Literalymente</h3>
+</div><div class="team-section"><h3>Fundadoras de Literalymente</h3>
 <div class="founders">
   <div><img src="assets/delfina.webp" alt="Delfina Tarlowski"><h4>Delfina Tarlowski</h4><p>Politóloga y delegada en el Foro de Juventud de la ONU.</p></div>
   <div><img src="assets/maria.webp" alt="María Fissore"><h4>María Fissore</h4><p>Abogada en la Corte Permanente de Arbitraje de La Haya.</p></div>
   <div><img src="assets/miranda.webp" alt="Miranda Cortizo"><h4>Miranda Cortizo</h4><p>Politóloga y maestranda en Economía Aplicada. Lidera la coordinación y estrategia.</p></div>
-</div></div></section>
-<section class="section" id="reconocimientos" aria-labelledby="titulo-reconocimientos">
-  <h2 id="titulo-reconocimientos">Reconocimientos</h2>
+</div></div></section></div>
+<div class="chapter chapter-white"><section class="section" id="reconocimientos" aria-labelledby="titulo-reconocimientos">
+  <div class="recognition-heading"><h2 id="titulo-reconocimientos">Reconocimientos</h2><div class="section-character" data-gesture="clap" aria-hidden="true"><div class="character-actor"></div></div></div>
   <div class="rec-panel"><div><h3>Participación de Literalymente en el <a href="assets/foro-naciones-unidas.mp4" target="_blank" rel="noopener">foro de Naciones Unidas</a></h3>
   <p lang="en"><a href="https://webtv.un.org/en/asset/k1o/k1oc4m7188" target="_blank" rel="noopener noreferrer">Sixth session of the Forum on Human Rights</a>: Democracy and the Rule of Law: Education for civic participation – fostering knowledge and critical thinking.</p></div>
   <div><h3>Reconocimientos de la herramienta</h3><img loading="lazy" src="assets/reconocimientos.webp" width="922" height="213" alt="GESAwards, ganador nórdico 2026. Miembro de Education Finland. USC Rossier School of Education. Finalista de los GESS Education Awards 2026."></div></div>
-</section>
-<section class="section" id="piloto">
-  <div class="eyebrow"><span class="dot"></span> Piloto · Marzo de 2027</div>
-  <h2>Probá la evaluación en tu escuela</h2>
+</section></div>
+<div class="chapter chapter-coral"><section class="section" id="piloto">
+  <div class="chapter-heading"><div class="eyebrow"><span class="dot"></span> Piloto · Marzo de 2027</div>
+  <h2>Probá la evaluación en tu escuela</h2><div class="section-character" data-gesture="write" aria-hidden="true"><div class="character-actor"></div></div></div><div class="chapter-copy">
   <p>En marzo de 2027 vamos a realizar una prueba piloto gratuita en escuelas de Buenos Aires, con estudiantes de primaria y primeros años de secundaria. La actividad dura aproximadamente 60 minutos por área.</p>
   <p>Además de conocer los resultados de su curso, los docentes podrán contarnos qué consignas funcionan bien en el aula y qué conviene ajustar.</p>
   <div class="actions"><a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Participar%20en%20el%20piloto" target="_blank" rel="noopener noreferrer">Me interesa participar con mi escuela</a><a class="button light" href="assets/informe-de-clase-ejemplo.pdf" download>Descargar ejemplo de informe</a></div>
-</section>
+</div></section></div>
 <section class="sponsor" id="padrinazgo"><div class="section">
-  <div class="eyebrow"><span class="dot"></span> Padrinazgo</div>
-  <h2>Ayudá a que otras escuelas puedan participar</h2>
+  <div class="chapter-heading"><div class="eyebrow"><span class="dot"></span> Padrinazgo</div>
+  <h2>Ayudá a que otras escuelas puedan participar</h2></div><div class="chapter-copy">
   <p>Queremos que la mayor cantidad de escuelas posible acceda a la evaluación y que el presupuesto <strong>no sea una barrera</strong>. Desde Literalymente estamos desarrollando un <strong>modelo de padrinazgo</strong> para que empresas, fundaciones y otras instituciones puedan financiar la participación de una escuela.</p>
   <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Apadrinar%20una%20escuela" target="_blank" rel="noopener noreferrer">Quiero apadrinar una escuela</a>
-</div></section>
-<section class="section contact" id="contacto">
-  <h2>Hablemos</h2>
+</div></div></section>
+<div class="chapter chapter-contact"><section class="section contact" id="contacto">
+  <div class="contact-heading"><div class="section-character" data-gesture="wave" aria-hidden="true"><div class="character-actor"></div></div><h2>Hablemos</h2></div>
   <div class="actions"><a class="button coral" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Participar%20en%20el%20piloto" target="_blank" rel="noopener noreferrer">Quiero participar con mi escuela</a><a class="button light" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Apadrinar%20una%20escuela" target="_blank" rel="noopener noreferrer">Quiero apadrinar una escuela</a><a class="button light" href="https://wa.me/5491156685644">Contactanos por Whatsapp</a></div>
   <p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer">info@literalymente.com</a></p>
-</section></main><footer><a class="wordmark" href="#">Literal<i>y</i><em>mente</em></a><small>© <span id="year">2026</span> Literalymente</small></footer><script>const m=document.querySelector('.menu'),n=document.querySelector('nav');m.addEventListener('click',()=>{const v=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',v);n.classList.toggle('open',v)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.setAttribute('aria-expanded','false');n.classList.remove('open')}));document.getElementById('year').textContent=new Date().getFullYear();
+</section></div></main><footer><a class="wordmark" href="#">Literal<i>y</i><em>mente</em></a><small>© <span id="year">2026</span> Literalymente</small></footer><script>const m=document.querySelector('.menu'),n=document.querySelector('nav');m.addEventListener('click',()=>{const v=m.getAttribute('aria-expanded')!=='true';m.setAttribute('aria-expanded',v);n.classList.toggle('open',v)});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{m.setAttribute('aria-expanded','false');n.classList.remove('open')}));document.getElementById('year').textContent=new Date().getFullYear();
 const mascot = document.querySelector('.mascot-sprite');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const waveFrames = ['0% 0%', '50% 0%', '100% 0%', '0% 100%', '50% 100%', '100% 100%', '50% 100%', '0% 100%', '100% 0%', '50% 0%', '0% 0%'];
@@ -254,6 +392,42 @@ reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) waveAnimation?.cancel();
 });
 
+
+// Progressive enhancement: all original copy stays readable when scripting is unavailable.
+const evaluationShell=document.querySelector('.evaluation-shell');
+function activateTab(list,button,focus=false){
+ const tabs=Array.from(list.querySelectorAll('[role="tab"]'));
+ tabs.forEach(tab=>{
+  const selected=tab===button;
+  tab.setAttribute('aria-selected',String(selected));
+  tab.tabIndex=selected?0:-1;
+  const panel=document.getElementById(tab.getAttribute('aria-controls'));
+  panel.hidden=!selected;
+  if(selected&&!reducedMotion.matches)panel.animate([{opacity:0},{opacity:1}],{duration:220,easing:'ease-out'});
+ });
+ if(focus)button.focus();
+}
+document.querySelectorAll('.evaluation-tabs,.area-tabs').forEach(list=>{
+ const tabs=Array.from(list.querySelectorAll('[role="tab"]'));
+ tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>activateTab(list,tab));
+  tab.addEventListener('keydown',event=>{
+   let target;
+   if(event.key==='ArrowRight'||event.key==='ArrowDown')target=(index+1)%tabs.length;
+   if(event.key==='ArrowLeft'||event.key==='ArrowUp')target=(index-1+tabs.length)%tabs.length;
+   if(event.key==='Home')target=0;
+   if(event.key==='End')target=tabs.length-1;
+   if(target!==undefined){event.preventDefault();activateTab(list,tabs[target],true);}
+  });
+ });
+ activateTab(list,tabs[0]);
+});
+evaluationShell.classList.add('is-interactive');
+const areaMobile=window.matchMedia('(max-width:650px)');
+function updateAreaOrientation(){document.querySelector('.area-tabs').setAttribute('aria-orientation',areaMobile.matches?'horizontal':'vertical');}
+updateAreaOrientation();
+areaMobile.addEventListener('change',updateAreaOrientation);
+
 // Animate meaningful content groups, avoiding nested opacity and hidden navigation.
 const fadeTargets=[...document.querySelectorAll([
   'header > .wordmark','header > nav',
@@ -261,8 +435,8 @@ const fadeTargets=[...document.querySelectorAll([
   '.learning-heading > *','.learning-description','.results-heading > *','.result-panel','.trust-metrics','.trust-privacy',
   'main .section > .eyebrow','main .section > h2','main .section > p',
   'main .section > .actions','main .section > a.button',
-  '.section-title > *','.cards > .card',
-  '.mission > .flight','.mission-copy > *',
+  '.section-title > *','.cards > .card','#propuesta > .evaluation-shell',
+  '.mission > .flight','.mission-copy > *','.team-section > h3','.founders > div','.rec-panel > *','.recognition-heading','.contact-heading','.chapter-heading > *','.chapter-copy > *',
   'footer > *'
 ].join(','))];
 fadeTargets.forEach(el=>{
@@ -286,6 +460,33 @@ function configureFades(){
 }
 configureFades();
 reducedMotion.addEventListener('change',configureFades);
+
+// Character actions change only the drawing frames; their containers stay still.
+const sectionCharacters=Array.from(document.querySelectorAll('.section-character'));
+const characterMotions=new WeakMap();
+const gestureRows={clap:'0%',write:'50%',wave:'100%'};
+function playCharacter(character){
+ if(reducedMotion.matches)return;
+ const current=characterMotions.get(character);
+ if(current?.playState==='running')return;
+ const gesture=character.dataset.gesture;
+ const sequence=gesture==='wave'?[0,1,2,3,2,3,1,0]:[0,1,2,3,2,1,0];
+ const frames=sequence.map(frame=>({backgroundPosition:(frame*100/3)+'% '+gestureRows[gesture],easing:'steps(1,end)'}));
+ const motion=character.querySelector('.character-actor').animate(frames,{duration:gesture==='write'?1680:1440,iterations:2});
+ characterMotions.set(character,motion);
+}
+const characterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting)playCharacter(entry.target);
+ else characterMotions.get(entry.target)?.cancel();
+}),{threshold:.35});
+sectionCharacters.forEach(character=>{
+ character.style.setProperty('--sprite-row',gestureRows[character.dataset.gesture]);
+ characterObserver.observe(character);
+ character.addEventListener('pointerenter',()=>playCharacter(character));
+});
+reducedMotion.addEventListener('change',()=>{
+ if(reducedMotion.matches)sectionCharacters.forEach(character=>characterMotions.get(character)?.cancel());
+});
 </script><aside class="lit-widget" aria-label="Preguntas frecuentes"><section class="lit-box" id="lit-box" aria-label="Chat con Lit" hidden><div class="lit-head"><strong>Lit responde tus dudas</strong><button type="button" aria-label="Cerrar chat">×</button></div><div class="lit-body"><p>¡Hola! Soy Lit. Elegí una pregunta o escribime tu consulta.</p><div class="lit-choices"></div><div role="log" aria-live="polite" class="lit-history"></div></div><form class="lit-form"><input aria-label="Tu pregunta" placeholder="Escribí tu pregunta…" maxlength="300" required><button>Enviar</button></form></section><button type="button" class="lit-toggle" aria-expanded="false" aria-controls="lit-box"><span class="lit-face" aria-hidden="true"></span>Lit responde tus dudas</button></aside><script>
 (()=>{
 const faq=[
