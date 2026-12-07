@@ -191,6 +191,7 @@ footer{padding-bottom:max(96px,calc(76px + env(safe-area-inset-bottom)))}
 .lit-toggle{min-height:54px;padding:8px 18px 8px 9px;gap:10px;background:var(--ds-selected);color:var(--ds-brand-ink);border:1px solid #083f6533;border-radius:32px;font:600 .875rem/1.4 var(--ds-font-body);box-shadow:0 5px 22px #083f6526;transition:background var(--ds-duration),box-shadow var(--ds-duration)}
 .lit-toggle:hover{background:#c8e87b;box-shadow:0 8px 26px #083f6533}
 .lit-face{display:block;width:34px;height:34px;flex:0 0 34px;background-color:var(--ds-selected-soft);border:0}
+.lit-toggle .lit-face{background-color:transparent;border-radius:0}
 .lit-box{width:min(388px,calc(100vw - 48px));height:min(590px,calc(100dvh - 120px));max-height:none;margin-bottom:12px;border-radius:20px;background:var(--ds-surface);border:1px solid var(--ds-border);box-shadow:0 18px 64px #083f6529;display:flex;flex-direction:column;overflow:hidden}
 .lit-box[hidden]{display:none}
 .lit-box:not([hidden]){animation:lit-enter 180ms ease-out}
