@@ -43,7 +43,7 @@ h2,.learning-intro h2,.results-heading h2,.evaluation-section .section-title h2,
 .result-panel strong,.area-panel strong,.report-row strong,.detail-copy strong{color:var(--ds-brand-ink);font-weight:700}
 .eyebrow,.hero-refresh .eyebrow,.learning-intro .eyebrow,.results-heading .eyebrow{font-size:.875rem;line-height:1.5;font-weight:700;letter-spacing:.09em}
 /* A single card geometry, with purposeful surface variants. */
-.result-panel,.trust-section .privacy-mark,#nosotras .founders>div,.rec-panel>div,.flight,.classroom-guide details {
+.result-panel,.trust-section .privacy-mark,#nosotras .founders>div,.rec-panel>div,.classroom-guide details {
   border:1px solid var(--ds-border);
   border-radius:var(--ds-radius-card);
   box-shadow:none;
@@ -102,7 +102,7 @@ header nav{font-size:.875rem;font-weight:600}
 .tag-icon .ds-icon{width:18px;height:18px}
 .hero-refresh .note{gap:12px;align-items:flex-start;font-size:.875rem;color:var(--ds-text-muted)}
 .hero-refresh .note .brand-mark{margin-top:2px}
-.flight{padding:16px;background:var(--ds-surface)}
+.flight{padding:0;background:transparent;border:0;box-shadow:none;border-radius:0}
 .flight video{border-radius:var(--ds-radius-control)}
 #nosotras .founders p,.trust-section .privacy-mark figcaption,footer small{font-size:.875rem;line-height:1.65}
 #nosotras .founders h4{font-weight:700}
