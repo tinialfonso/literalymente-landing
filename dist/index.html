@@ -290,8 +290,21 @@ footer .wordmark{font-size:26px}footer small{font-size:.875rem}
 .lit-body a{color:var(--blue);text-decoration:underline}
 .lit-form input{min-width:0;flex:1;font:inherit;padding:8px;border:1px solid #9db9c7;border-radius:8px}
 footer{padding-bottom:76px}
-</style><link rel="stylesheet" href="assets/design-system.css"></head><body>
-<a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg>Conversemos</a></nav></header>
+</style><link rel="stylesheet" href="assets/design-system.css"><style>
+header{gap:16px}
+header nav{margin-left:auto}
+.language{display:flex;align-items:center;flex:none;font:700 13px/1 'DM Sans',sans-serif;color:var(--blue);gap:2px}
+.language a{display:grid;place-items:center;min-height:40px;min-width:36px;padding:0 5px;border-radius:8px}
+.language span{opacity:.45}
+.language a:hover{background:#edf7fb}
+.language a[aria-current]{text-decoration:underline;text-decoration-color:#eb7066;text-decoration-thickness:3px;text-underline-offset:6px}
+@media(min-width:901px) and (max-width:1120px){header{padding-inline:22px;gap:12px}header nav{gap:14px;font-size:13px}header .button{padding-inline:13px}header .wordmark{font-size:24px}}
+@media(max-width:900px){header .menu{margin-left:auto}header{gap:6px}}
+@media(max-width:400px){header{padding-inline:12px;gap:2px}header .wordmark{font-size:21px}.language{font-size:12px}.language a{min-width:32px}}
+html[lang=en] .hero-refresh h1{font-size:clamp(2.5rem,5.3vw,4.7rem)}
+@media(max-width:700px){html[lang=en] .hero-refresh h1{font-size:clamp(2.25rem,12vw,3.5rem)}}
+</style></head><body>
+<a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg>Conversemos</a></nav><div class="language" role="group" aria-label="Idioma"><a href="?lang=es" lang="es" hreflang="es" aria-label="Español" aria-current="true">SP</a><span aria-hidden="true">/</span><a href="?lang=en" lang="en" hreflang="en" aria-label="English">ENG</a></div></header>
 <main id="principal">
 <section class="hero hero-refresh" aria-labelledby="hero-title">
   <div class="hero-copy">
@@ -508,7 +521,201 @@ reducedMotion.addEventListener('change',()=>{
 <button type="button" class="lit-toggle" aria-expanded="false" aria-controls="lit-box"><span class="lit-face" aria-hidden="true"></span><span>Lit responde tus dudas</span></button>
 </aside><script>
 (()=>{
-const faq=[
+const english = new URLSearchParams(location.search).get('lang') === 'en';
+const languages = document.querySelector('.language');
+function syncLinks(){
+ for(const link of languages.querySelectorAll('a')){
+  const url = new URL(location.href);
+  url.searchParams.set('lang',link.lang);
+  link.href = url.href;
+  if(link.lang === (english?'en':'es')) link.setAttribute('aria-current','true');
+  else link.removeAttribute('aria-current');
+ }
+}
+syncLinks();
+window.addEventListener('hashchange',syncLinks);
+const menuButton = document.querySelector('.menu');
+function menuLabel(){
+ const expanded=menuButton.getAttribute('aria-expanded')==='true';
+ menuButton.setAttribute('aria-label',english?(expanded?'Close menu':'Open menu'):(expanded?'Cerrar menú':'Abrir menú'));
+}
+new MutationObserver(menuLabel).observe(menuButton,{attributes:true,attributeFilter:['aria-expanded']});
+menuLabel();
+if(english){
+ document.documentElement.lang='en';
+ languages.setAttribute('aria-label','Language');
+ const translations = new Map(Object.entries({
+  "Una nueva mirada sobre el aprendizaje. Pedagogía y tecnología para una educación más inclusiva.": "A fresh perspective on learning. Bringing education and technology together to make learning more inclusive.",
+  "Saltar al contenido": "Skip to content",
+  "Literalymente, inicio": "Literalymente, home",
+  "Abrir menú": "Open menu",
+  "Nuestra propuesta": "Our approach",
+  "Quiénes somos": "About us",
+  "Piloto 2027": "2027 pilot",
+  "Padrinazgo": "Sponsorship",
+  "Conversemos": "Get in touch",
+  "Aprender abre posibilidades": "Learning opens doors",
+  "Del dato": "From data",
+  "a la decisión": "to decisions",
+  "Visibilizamos el aprendizaje para que ningún alumno se quede atrás.": "We make learning visible so no student falls behind.",
+  "¿Qué conviene reforzar con toda la clase?": "What should the whole class practice?",
+  "¿Quién necesita un apoyo más específico?": "Who needs more targeted support?",
+  "Ver cómo funciona": "See how it works",
+  "Consultar por el piloto": "Ask about the pilot",
+  "Una mirada inclusiva. Un futuro con más oportunidades.": "Inclusive education opens up more opportunities for everyone.",
+  "Ver a Lit pasar las páginas del libro": "Watch Lit turn the pages",
+  "Todas las mentes cuentan": "Every mind matters",
+  "Experiencia y protección de datos": "Our track record and data protection",
+  "evaluaciones realizadas": "assessments completed",
+  "50.000+": "50,000+",
+  "usuarios por año": "users per year",
+  "de retención anual de escuelas": "annual school retention rate",
+  "Sello de cumplimiento del RGPD de la Unión Europea": "EU General Data Protection Regulation compliance seal",
+  "Protección de datos de los estudiantes": "Protecting student data",
+  "La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.": "The platform complies with Finnish data protection laws and the EU General Data Protection Regulation (GDPR).",
+  "Una primera mirada": "At a glance",
+  "Evaluar es": "Assessment is",
+  "el primer paso.": "the first step.",
+  "Con Literalymente, tu escuela puede evaluar a cursos completos en cinco áreas pedagógicas clave (": "With Literalymente, your school can assess entire classes in five key areas (",
+  "lectura, escritura, comprensión oral, funciones ejecutivas y matemática": "reading, writing, listening comprehension, executive functions and math",
+  ") y obtener": ") and get",
+  "resultados al instante": "instant results",
+  "Del resultado a la acción": "From results to action",
+  "Información clara.": "Clear insights.",
+  "Decisiones con propósito.": "Informed decisions.",
+  "Lo que muestran los informes": "What the reports show",
+  "Los informes muestran las": "Reports highlight",
+  "tendencias de cada curso": "patterns across the class",
+  ", detallan las": ", break down",
+  "fortalezas y dificultades de cada estudiante por habilidad": "each student’s strengths and challenges by skill",
+  "y ofrecen": "and provide",
+  "referencias internacionales": "international benchmarks",
+  "para interpretar los resultados.": "to help teachers interpret the results.",
+  "Lo que puede decidir el equipo docente": "How teachers can use the results",
+  "El equipo docente puede decidir": "Teachers can decide",
+  "qué reforzar con toda la clase": "what to practice with the whole class",
+  ", identificar": ", spot",
+  "señales de dificultades de aprendizaje individuales": "early signs of learning difficulties",
+  "y ver": "and determine",
+  "qué apoyo ofrecer a cada alumno": "what support each student needs",
+  "Del dato a la decisión": "From data to decisions",
+  "Educación inclusiva": "Inclusive education",
+  "Tecnología con propósito": "Technology with a purpose",
+  "Cómo funciona la evaluación": "How the assessment works",
+  "Ayudamos a identificar tempranamente dificultades de aprendizaje y a planificar el trabajo en el aula.": "We help teachers identify learning difficulties early and plan their lessons.",
+  "Explorar la evaluación": "Explore the assessment",
+  "¿Qué evaluamos?": "What do we assess?",
+  "¿Qué recibe la escuela?": "What does the school receive?",
+  "¿Cómo se usa en el aula?": "How does it work in class?",
+  "Áreas pedagógicas": "Learning areas",
+  "Lectura": "Reading",
+  "Escritura": "Writing",
+  "Comprensión oral": "Listening comprehension",
+  "Matemática": "Math",
+  "Funciones ejecutivas": "Executive functions",
+  "En": "In",
+  "lectura": "reading",
+  ", distinguimos dos habilidades: leer palabras con precisión y fluidez (decodificación) y entender el sentido de un texto (comprensión lectora).": ", we assess two skills separately. Can students read words accurately and fluently (decoding)? Can they understand what a text means (reading comprehension)?",
+  "escritura": "writing",
+  ", observamos cómo escribe cada alumno palabras sueltas (dictado de palabras) y oraciones completas (dictado de oraciones).": ", we look at how students write individual words and complete sentences from dictation.",
+  "comprensión oral": "listening comprehension",
+  ", evaluamos qué entiende al escuchar.": ", we assess how well students understand what they hear.",
+  "matemática": "math",
+  ", vemos cómo compara cantidades (sentido numérico) y resuelve operaciones básicas (cálculo).": ", we look at how students compare quantities (number sense) and perform basic operations (calculation).",
+  "funciones ejecutivas": "executive functions",
+  ", exploramos cómo retiene y usa información (memoria de trabajo), piensa antes de responder (control inhibitorio) y adapta su respuesta cuando cambia una regla (flexibilidad cognitiva).": ", we assess how students hold and use information (working memory), pause before responding (inhibitory control) and adapt when a rule changes (cognitive flexibility).",
+  "Los resultados están disponibles al instante.": "Results are available immediately.",
+  "Apenas un alumno termina la evaluación, el equipo docente puede ver sus fortalezas en cada habilidad y detectar señales de posibles dificultades de aprendizaje.": "As soon as a student finishes, teachers can see their strengths in each skill and spot signs of potential learning difficulties.",
+  "La vista del curso muestra qué dificultades se repiten y ayuda a decidir qué reforzar con toda la clase.": "The class overview highlights common challenges so teachers can decide what to review with the whole class.",
+  "Los informes también incluyen referencias internacionales para interpretar los resultados.": "Reports also include international benchmarks to help teachers interpret the results.",
+  "Descargar ejemplo de informe": "Download a sample report (Spanish)",
+  "Duración": "Time required",
+  "Cada área requiere aproximadamente": "Each area takes about",
+  "60 minutos": "60 minutes",
+  "Dispositivos y equipamiento": "Devices and equipment",
+  "Los alumnos realizan las actividades en": "Students complete the activities online using",
+  "laptops o tablets con auriculares": "laptops or tablets with headphones",
+  "vía internet (no es necesario descargarse un programa). Si la escuela no cuenta con equipos o auriculares suficientes,": ". There’s no software to download. If your school needs more devices or headphones,",
+  "Literalymente se encarga de gestionar lo que falta": "Literalymente will help arrange them",
+  "Implementación": "Setup",
+  "Arquitectura liviana e independiente del hardware, diseñada para una implementación rápida.": "The platform is lightweight and works across devices, so schools can get started quickly.",
+  "Confidencialidad": "Confidentiality",
+  "Los datos son 100% confidenciales. Solamente el colegio tiene acceso al mapeo entre código y alumno.": "All data is confidential. Only the school can match a student’s code to their identity.",
+  "Seguimiento": "Tracking progress",
+  "Recomendamos evaluar al inicio, a mitad y al cierre del ciclo lectivo para seguir los avances y ajustar el apoyo que recibe cada alumno.": "We recommend assessing students at the beginning, middle and end of the school year to track progress and adjust support for each student.",
+  "Vuelo de Helsinki, Finlandia, a Buenos Aires, Argentina": "Flight from Helsinki, Finland, to Buenos Aires, Argentina",
+  "De Finlandia al aula argentina": "From Finland to classrooms in Argentina",
+  "Junto a un": "Literalymente works with a",
+  "equipo pedagógico de Finlandia": "Finnish team of education specialists",
+  "que lleva más de diez años investigando, desarrollando y validando evaluaciones en escuelas, Literalymente adapta ese trabajo a las aulas argentinas.": "to adapt assessments for classrooms in Argentina. The team has spent more than a decade researching, developing and validating assessments in schools.",
+  "Fundadoras de Literalymente": "Meet the founders",
+  "Politóloga y delegada en el Foro de Juventud de la ONU.": "Political scientist and delegate to the United Nations Youth Forum.",
+  "Abogada en Derecho Internacional.": "International law attorney.",
+  "Politóloga y maestranda en Economía Aplicada. Lidera la coordinación y estrategia.": "Political scientist pursuing a master’s degree in Applied Economics. Leads strategy and coordination.",
+  "Reconocimientos": "Recognition",
+  "Participación de Literalymente en el": "Literalymente at the",
+  "foro de Naciones Unidas": "United Nations forum",
+  "Reconocimientos de la herramienta": "Awards and affiliations",
+  "GESAwards, ganador nórdico 2026.": "GESAwards Nordic winner, 2026.",
+  "Miembro de Education Finland.": "Member of Education Finland.",
+  "Finalista de los GESS Education Awards 2026.": "GESS Education Awards finalist, 2026.",
+  "Piloto · Marzo de 2027": "Pilot · March 2027",
+  "Probá la evaluación en tu escuela": "Try the assessment at your school",
+  "En marzo de 2027 vamos a realizar una prueba piloto gratuita en escuelas de Buenos Aires, con estudiantes de primaria y primeros años de secundaria. La actividad dura aproximadamente 60 minutos por área.": "In March 2027, we’ll run a free pilot in Buenos Aires schools for primary and early secondary students. Each assessment area takes about 60 minutes.",
+  "Además de conocer los resultados de su curso, los docentes podrán contarnos qué consignas funcionan bien en el aula y qué conviene ajustar.": "Teachers will see their class results and tell us which instructions work well in the classroom and which need adjusting.",
+  "Me interesa participar con mi escuela": "I’d like my school to join the pilot",
+  "Ayudá a que otras escuelas puedan participar": "Help more schools take part",
+  "Queremos que la mayor cantidad de escuelas posible acceda a la evaluación y que el presupuesto": "We want as many schools as possible to have access to the assessment, regardless of",
+  "no sea una barrera": "their budget",
+  ". Desde Literalymente estamos desarrollando un": ". That’s why we’re developing a",
+  "modelo de padrinazgo": "sponsorship program",
+  "para que empresas, fundaciones y otras instituciones puedan financiar la participación de una escuela.": "that lets companies, foundations and other organizations cover the cost of a school’s participation.",
+  "Quiero apadrinar una escuela": "I’d like to sponsor a school",
+  "Hablemos": "Let’s talk",
+  "Quiero participar con mi escuela": "I’d like my school to take part",
+  "Contactanos por Whatsapp": "Message us on WhatsApp",
+  "Preguntas frecuentes": "Frequently asked questions",
+  "Chat con Lit": "Chat with Lit",
+  "Lit responde tus dudas": "Ask Lit",
+  "Cerrar chat": "Close chat",
+  "¡Hola! Soy Lit. Elegí una pregunta o escribime tu consulta.": "Hi, I’m Lit! Choose a question below or type your own.",
+  "Conversación con Lit": "Conversation with Lit",
+  "Tu pregunta": "Your question",
+  "Escribí tu pregunta…": "Type your question…",
+  "Enviar pregunta": "Send question",
+  "Literalymente — Del dato a la decisión": "Literalymente — From data to decisions"
+}));
+ const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
+ while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(node.parentElement.matches('script,style'))continue;
+  const source=node.data.trim();
+  if(translations.has(source)){
+   node.data=node.data.replace(source,translations.get(source)).replace(/^ +([.,])/,'$1');
+  }
+ }
+ for(const element of document.querySelectorAll('[aria-label],[alt],[placeholder],[title],meta[name=description]')){
+  for(const attr of ['aria-label','alt','placeholder','title','content']){
+   const value=element.getAttribute(attr);
+   if(translations.has(value))element.setAttribute(attr,translations.get(value));
+  }
+ }
+ const subjects = new Map([['Participar en el piloto','Joining the school pilot'],['Apadrinar una escuela','Sponsoring a school'],['Consulta sobre Literalymente','Inquiry about Literalymente']]);
+ for(const link of document.querySelectorAll('a[href*="mail.google.com"]')){
+  const url=new URL(link.href),subject=url.searchParams.get('su');
+  if(subjects.has(subject)){url.searchParams.set('su',subjects.get(subject));link.href=url.href;}
+ }
+}
+const faq=english?[
+["Who can use the platform?","Students take the assessments, and teachers manage them and use the results to adapt their teaching. School leaders and education authorities can also use the results to guide their decisions.",/who|users|suitable|can .*use|for whom/],
+["How do I sign up for the assessment?","Start with a free 30-day trial. Email us and we’ll help you get started.",/sign up|signup|trial|free|price|pricing|cost|buy|register|how much|subscribe|purchase|enroll|join|fees/,"info@literalymente.com",document.querySelector('header nav a[href*="mail.google"]').href],
+["How long does it take to get started?","Once you request a free trial, we’ll email your login details within about one business day. You can explore the platform as soon as you receive them.",/how long.*(?:start|access|login|sign in|wait)|get started|credentials|when can|business day|login details|how soon/],
+["Do I need to install any software?","No installation is needed. You can access assessments, results and games directly in your browser.",/install|download|browser|software|app\b/],
+["Which devices can students use?","We recommend a desktop computer, laptop or tablet. If your school needs equipment, Literalymente can help you get it.",/device|computer|equipment|tablet|laptop|phone|hardware|ipad|chromebook/],
+["Which skills does the platform assess?","The platform assesses students aged 7 to 16 in reading, writing, math, executive functions and English as a foreign language. In Argentina, the five areas are reading, writing, listening comprehension, executive functions and math.",/skills|areas|assess|cover|subjects|english|reading|math|writing|listening|executive|ages|how old/],
+["What research supports the assessments?","The assessments draw on educational theory and empirical research. They are standardized for students aged 7 to 16, with norms for both the first and second semesters of the school year.",/based on|research|evidence|standardiz|standardis|valid|norms|scientific|theory/,"Explore the research (Spanish)","https://tutorised.com/es/investigacion/"],
+["How is student data protected?","We use encryption and process only the personal data needed to provide the service, in line with applicable regulations. Only the school can link each code to a student.",/protect|privacy|confidential|secur|encrypt|data|gdpr|safe/]
+]:[
 ["¿Quién puede usar la herramienta?","Está pensada para toda la comunidad educativa. Los estudiantes realizan las pruebas y los docentes las gestionan y usan los resultados para adaptar su enseñanza. Los equipos directivos y las administraciones educativas también pueden usar los datos para orientar sus decisiones.",/quien|usuario|publico|edad|destinatar|puede usar|pueden usar/],
 ["¿Cómo puedo contratar la evaluación?","Podés empezar con una prueba gratuita de 30 días. Escribinos y te ayudamos a dar el primer paso.",/contrat|gratuit|gratis|precio|costo|comprar|registr|30 dias|inscri|cuanto cuesta/,"info@literalymente.com",document.querySelector('header nav a[href*="mail.google"]').href],
 ["¿Cuánto tiempo se tarda en empezar?","Una vez que solicites la prueba gratuita, te enviaremos los datos de acceso en aproximadamente un día hábil. En cuanto los recibas, podés entrar y explorar la plataforma.",/cuanto tarda|demora|cuanto tiempo|empezar|credencial|cuando.*(?:acceso|empie|comenz)|dia habil|datos de acceso/],
@@ -532,6 +739,6 @@ function reply(q,f){
  input.focus({preventScroll:true});
 }
 faq.forEach(f=>{let b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=()=>reply(f[0],f);$('.lit-choices').append(b)});
-$('.lit-form').onsubmit=e=>{e.preventDefault();let q=input.value.trim();if(!q)return;let n=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let hit=[7,6,2,1,3,4,0,5].map(i=>faq[i]).find(f=>f[2].test(n));reply(q,hit||['','Esa consulta no está entre mis respuestas frecuentes. Podés elegir una pregunta de la lista o escribirle al equipo.',null,faq[1][3],faq[1][4]]);input.value=''}
+$('.lit-form').onsubmit=e=>{e.preventDefault();let q=input.value.trim();if(!q)return;let n=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let hit=[7,6,2,1,3,4,0,5].map(i=>faq[i]).find(f=>f[2].test(n));reply(q,hit||['',english?'I don’t have an answer for that yet. Choose a question from the list or email our team.':'Esa consulta no está entre mis respuestas frecuentes. Podés elegir una pregunta de la lista o escribirle al equipo.',null,faq[1][3],faq[1][4]]);input.value=''}
 })();
 </script></body></html>
