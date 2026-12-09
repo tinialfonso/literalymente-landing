@@ -301,8 +301,14 @@ header nav{margin-left:auto}
 @media(min-width:901px) and (max-width:1120px){header{padding-inline:22px;gap:12px}header nav{gap:14px;font-size:13px}header .button{padding-inline:13px}header .wordmark{font-size:24px}}
 @media(max-width:900px){header .menu{margin-left:auto}header{gap:6px}}
 @media(max-width:400px){header{padding-inline:12px;gap:2px}header .wordmark{font-size:21px}.language{font-size:12px}.language a{min-width:32px}}
-html[lang=en] .hero-refresh h1{font-size:clamp(2.5rem,5.3vw,4.7rem)}
-@media(max-width:700px){html[lang=en] .hero-refresh h1{font-size:clamp(2.25rem,12vw,3.5rem)}}
+html[lang=en] .hero-refresh h1{font-size:clamp(1.85rem,4.45vw,3.65rem)}
+@media(max-width:700px){html[lang=en] .hero-refresh h1{font-size:clamp(1.6rem,8.5vw,3.25rem)}}
+html[lang=en] #learning-title br{display:none}
+html[lang=en] #learning-title,html[lang=en] #padrinazgo h2,html[lang=en] .mission h2{text-wrap:balance}
+html[lang=en] .strip{flex-wrap:wrap}
+#nosotras .team-role{display:block;font-weight:700;color:var(--blue);margin-bottom:6px}
+@media(min-width:701px){#nosotras .founders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1001px){#nosotras .founders{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 </style></head><body>
 <a class="skip" href="#principal">Saltar al contenido</a><header><a class="wordmark" href="#" aria-label="Literalymente, inicio">Literal<i>y</i><em>mente</em></a><button class="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><nav id="nav"><a href="#propuesta">Nuestra propuesta</a><a href="#nosotras">Quiénes somos</a><a href="#piloto">Piloto 2027</a><a href="#padrinazgo">Padrinazgo</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40literalymente.com&amp;cc=miranda.cortizo%40gmail.com%2Cdelfitarlo%40hotmail.com%2Cmariafissore10%40gmail.com&amp;su=Consulta%20sobre%20Literalymente" target="_blank" rel="noopener noreferrer" class="button"><svg class="ds-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 4h8m-8 4h5"/></svg>Conversemos</a></nav><div class="language" role="group" aria-label="Idioma"><a href="?lang=es" lang="es" hreflang="es" aria-label="Español" aria-current="true">SP</a><span aria-hidden="true">/</span><a href="?lang=en" lang="en" hreflang="en" aria-label="English">ENG</a></div></header>
 <main id="principal">
@@ -356,11 +362,12 @@ html[lang=en] .hero-refresh h1{font-size:clamp(2.5rem,5.3vw,4.7rem)}
   <video controls muted playsinline loop preload="metadata" poster="assets/vuelo-portada.webp" aria-label="Vuelo de Helsinki, Finlandia, a Buenos Aires, Argentina"><source src="assets/vuelo-finlandia-argentina.mp4" type="video/mp4"></video>
 </div><div class="mission-copy"><div class="eyebrow"><span class="dot"></span> Quiénes somos</div><h2>De Finlandia al aula argentina</h2>
 <p>Junto a un <strong>equipo pedagógico de Finlandia</strong> que lleva más de diez años investigando, desarrollando y validando evaluaciones en escuelas, Literalymente adapta ese trabajo a las aulas argentinas.</p>
-</div><div class="team-section"><h3>Fundadoras de Literalymente</h3>
+</div><div class="team-section"><h3>Equipo de Literalymente</h3>
 <div class="founders">
-  <div><img src="assets/delfina.webp" alt="Delfina Tarlowski"><h4>Delfina Tarlowski</h4><p>Politóloga y delegada en el Foro de Juventud de la ONU.</p></div>
-  <div><img src="assets/maria.webp" alt="María Fissore"><h4>María Fissore</h4><p>Abogada en Derecho Internacional.</p></div>
-  <div><img src="assets/miranda.webp" alt="Miranda Cortizo"><h4>Miranda Cortizo</h4><p>Politóloga y maestranda en Economía Aplicada. Lidera la coordinación y estrategia.</p></div>
+  <div><img src="assets/delfina.webp" alt="Delfina Tarlowski"><h4>Delfina Tarlowski</h4><p><span class="team-role">Cofundadora</span>Politóloga y delegada en el Foro de Juventud de la ONU.</p></div>
+  <div><img src="assets/maria.webp" alt="María Fissore"><h4>María Fissore</h4><p><span class="team-role">Cofundadora</span>Abogada en Derecho Internacional.</p></div>
+  <div><img src="assets/miranda.webp" alt="Miranda Cortizo"><h4>Miranda Cortizo</h4><p><span class="team-role">Cofundadora</span>Politóloga y maestranda en Economía Aplicada. Lidera la coordinación y estrategia.</p></div>
+  <div><img src="assets/valentina.webp" alt="Valentina Redondo" loading="lazy"><h4>Valentina Redondo</h4><p><span class="team-role">Experta en Política Educativa</span></p></div>
 </div></div></section></div>
 <div class="chapter chapter-white"><section class="section" id="reconocimientos" aria-labelledby="titulo-reconocimientos">
   <div class="recognition-heading"><h2 id="titulo-reconocimientos">Reconocimientos</h2><div class="section-character" data-gesture="clap" aria-hidden="true"><div class="character-actor"></div></div></div>
@@ -554,9 +561,9 @@ if(english){
   "Piloto 2027": "2027 pilot",
   "Padrinazgo": "Sponsorship",
   "Conversemos": "Get in touch",
-  "Aprender abre posibilidades": "Learning opens doors",
-  "Del dato": "From data",
-  "a la decisión": "to decisions",
+  "Aprender abre posibilidades": "Learning to progress",
+  "Del dato": "Instant Analytics.",
+  "a la decisión": "Informed Decisions",
   "Visibilizamos el aprendizaje para que ningún alumno se quede atrás.": "We make learning visible so no student falls behind.",
   "¿Qué conviene reforzar con toda la clase?": "What should the whole class practice?",
   "¿Quién necesita un apoyo más específico?": "Who needs more targeted support?",
@@ -574,8 +581,8 @@ if(english){
   "Protección de datos de los estudiantes": "Protecting student data",
   "La herramienta cumple con la normativa finlandesa de protección de datos y con el RGPD de la Unión Europea.": "The platform complies with Finnish data protection laws and the EU General Data Protection Regulation (GDPR).",
   "Una primera mirada": "At a glance",
-  "Evaluar es": "Assessment is",
-  "el primer paso.": "the first step.",
+  "Evaluar es": "Diagnosis through evaluation",
+  "el primer paso.": "is the first step to progress",
   "Con Literalymente, tu escuela puede evaluar a cursos completos en cinco áreas pedagógicas clave (": "With Literalymente, your school can assess entire classes in five key areas (",
   "lectura, escritura, comprensión oral, funciones ejecutivas y matemática": "reading, writing, listening comprehension, executive functions and math",
   ") y obtener": ") and get",
@@ -598,7 +605,7 @@ if(english){
   "señales de dificultades de aprendizaje individuales": "early signs of learning difficulties",
   "y ver": "and determine",
   "qué apoyo ofrecer a cada alumno": "what support each student needs",
-  "Del dato a la decisión": "From data to decisions",
+  "Del dato a la decisión": "Instant Analytics. Informed Decisions",
   "Educación inclusiva": "Inclusive education",
   "Tecnología con propósito": "Technology with a purpose",
   "Cómo funciona la evaluación": "How the assessment works",
@@ -644,11 +651,13 @@ if(english){
   "Seguimiento": "Tracking progress",
   "Recomendamos evaluar al inicio, a mitad y al cierre del ciclo lectivo para seguir los avances y ajustar el apoyo que recibe cada alumno.": "We recommend assessing students at the beginning, middle and end of the school year to track progress and adjust support for each student.",
   "Vuelo de Helsinki, Finlandia, a Buenos Aires, Argentina": "Flight from Helsinki, Finland, to Buenos Aires, Argentina",
-  "De Finlandia al aula argentina": "From Finland to classrooms in Argentina",
+  "De Finlandia al aula argentina": "From Finland to Argentine classrooms",
   "Junto a un": "Literalymente works with a",
   "equipo pedagógico de Finlandia": "Finnish team of education specialists",
   "que lleva más de diez años investigando, desarrollando y validando evaluaciones en escuelas, Literalymente adapta ese trabajo a las aulas argentinas.": "to adapt assessments for classrooms in Argentina. The team has spent more than a decade researching, developing and validating assessments in schools.",
-  "Fundadoras de Literalymente": "Meet the founders",
+  "Equipo de Literalymente": "Meet the team",
+  "Cofundadora": "Co-founder",
+  "Experta en Política Educativa": "Educational Policy Expert",
   "Politóloga y delegada en el Foro de Juventud de la ONU.": "Political scientist and delegate to the United Nations Youth Forum.",
   "Abogada en Derecho Internacional.": "International law attorney.",
   "Politóloga y maestranda en Economía Aplicada. Lidera la coordinación y estrategia.": "Political scientist pursuing a master’s degree in Applied Economics. Leads strategy and coordination.",
@@ -664,7 +673,7 @@ if(english){
   "En marzo de 2027 vamos a realizar una prueba piloto gratuita en escuelas de Buenos Aires, con estudiantes de primaria y primeros años de secundaria. La actividad dura aproximadamente 60 minutos por área.": "In March 2027, we’ll run a free pilot in Buenos Aires schools for primary and early secondary students. Each assessment area takes about 60 minutes.",
   "Además de conocer los resultados de su curso, los docentes podrán contarnos qué consignas funcionan bien en el aula y qué conviene ajustar.": "Teachers will see their class results and tell us which instructions work well in the classroom and which need adjusting.",
   "Me interesa participar con mi escuela": "I’d like my school to join the pilot",
-  "Ayudá a que otras escuelas puedan participar": "Help more schools take part",
+  "Ayudá a que otras escuelas puedan participar": "Help another school participate",
   "Queremos que la mayor cantidad de escuelas posible acceda a la evaluación y que el presupuesto": "We want as many schools as possible to have access to the assessment, regardless of",
   "no sea una barrera": "their budget",
   ". Desde Literalymente estamos desarrollando un": ". That’s why we’re developing a",
@@ -683,7 +692,7 @@ if(english){
   "Tu pregunta": "Your question",
   "Escribí tu pregunta…": "Type your question…",
   "Enviar pregunta": "Send question",
-  "Literalymente — Del dato a la decisión": "Literalymente — From data to decisions"
+  "Literalymente — Del dato a la decisión": "Literalymente — Instant Analytics. Informed Decisions"
 }));
  const walker=document.createTreeWalker(document,NodeFilter.SHOW_TEXT);
  while(walker.nextNode()){
