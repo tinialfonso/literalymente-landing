@@ -762,4 +762,6 @@ function reply(q,f){
 faq.forEach(f=>{let b=document.createElement('button');b.type='button';b.textContent=f[0];b.onclick=()=>reply(f[0],f);$('.lit-choices').append(b)});
 $('.lit-form').onsubmit=e=>{e.preventDefault();let q=input.value.trim();if(!q)return;let n=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');let hit=[7,6,2,1,3,4,0,5].map(i=>faq[i]).find(f=>f[2].test(n));reply(q,hit||['',english?'I don’t have an answer for that yet. Choose a question from the list or email our team.':'Esa consulta no está entre mis respuestas frecuentes. Podés elegir una pregunta de la lista o escribirle al equipo.',null,faq[1][3],faq[1][4]]);input.value=''}
 })();
-</script></body></html>
+</script>
+</body>
+</html>
